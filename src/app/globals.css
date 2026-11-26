@@ -175,6 +175,7 @@ article img {
 }
 
 .collapsible-header {
+  list-style: none;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -191,6 +192,10 @@ article img {
   color: #4b5563;
 }
 
+.collapsible-header::-webkit-details-marker {
+  display: none;
+}
+
 .collapsible-icon {
   flex-shrink: 0;
   width: 1.25rem;
@@ -198,17 +203,13 @@ article img {
   transition: transform 0.2s;
 }
 
-.collapsible-icon.open {
+details[open] > .collapsible-header .collapsible-icon {
   transform: rotate(90deg);
 }
 
 .collapsible-content {
   margin-left: 1.75rem;
   margin-top: 0.5rem;
-}
-
-.collapsible-content.open {
-  display: block !important;
 }
 
 /* Print Styles */
@@ -320,9 +321,9 @@ article img {
     -webkit-print-color-adjust: exact;
   }
 
-  /* Expand all collapsible content when printing */
-  .collapsible-content {
-    display: block !important;
+  /* Show closed collapsible sections when printing a chapter page. */
+  details::details-content {
+    content-visibility: visible;
   }
 
   .collapsible-wrapper,

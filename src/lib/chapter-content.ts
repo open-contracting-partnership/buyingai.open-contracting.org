@@ -3,36 +3,38 @@ export type ContentPart =
   | { type: "image"; url: string; alt: string }
   | { type: "procurement-pathways" };
 
-function collapsibleHtml(wrapperClass: string, title: string, content: string): string {
-  const id = `collapsible-${Math.random().toString(36).substr(2, 9)}`;
-  return `<div class="${wrapperClass}" data-collapsible="true">
-  <div class="collapsible-header" data-target="${id}">
-    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+// A collapsible section, open if printing.
+function collapsibleHtml(wrapperClass: string, title: string, content: string, open: boolean): string {
+  return `<details class="${wrapperClass}"${open ? " open" : ""}>
+  <summary class="collapsible-header">
+    <svg class="collapsible-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
       <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
     </svg>
     <strong>${title.trim()}</strong>
-  </div>
-  <div class="collapsible-content" id="${id}" style="display: none;">
+  </summary>
+  <div class="collapsible-content">
 
 ${content}
 
   </div>
-</div>
+</details>
 
 `;
 }
 
 // Convert "#### **Title {.collapsible}**" headings and "* **Title: {.collapsible}**" bullets to collapsible HTML.
-function processCollapsibles(content: string): string {
+function processCollapsibles(content: string, open: boolean): string {
   // A heading's section ends at the next h1-h4 heading or at two blank lines.
   const h4CollapsibleRegex = /^####\s+\*\*(.*?)\s*\{\.collapsible\}\*\*\s*\n\n((?:(?!^#{1,4}\s|\n\n\n)[\s\S])*)/gm;
   // A bullet's section is its 2-space-indented and blank lines.
   const bulletCollapsibleRegex = /^\*\s+\*\*(.*?)\s*\{\.collapsible\}\*\*\s*\n((?:(?: {2}.+|\s*)\n)*(?: {2}.+)?)/gm;
 
   return content
-    .replace(h4CollapsibleRegex, (_match, title, body) => collapsibleHtml("collapsible-wrapper", title, body.trim()))
+    .replace(h4CollapsibleRegex, (_match, title, body) =>
+      collapsibleHtml("collapsible-wrapper", title, body.trim(), open),
+    )
     .replace(bulletCollapsibleRegex, (_match, title, body) =>
-      collapsibleHtml("collapsible-wrapper-bullet", title, body.replace(/^ {2}/gm, "").trim()),
+      collapsibleHtml("collapsible-wrapper-bullet", title, body.replace(/^ {2}/gm, "").trim(), open),
     );
 }
 
@@ -63,8 +65,9 @@ function processImageReferences(content: string): string {
 }
 
 // Split the content at data URI images (which ReactMarkdown mis-parses) and at the [PROCUREMENT_PATHWAYS] marker.
-export function processChapterContent(content: string): ContentPart[] {
-  const processed = processImageReferences(processCollapsibles(content));
+// `print` opens the collapsible sections.
+export function processChapterContent(content: string, print = false): ContentPart[] {
+  const processed = processImageReferences(processCollapsibles(content, print));
   const parts: ContentPart[] = [];
   let lastIndex = 0;
 

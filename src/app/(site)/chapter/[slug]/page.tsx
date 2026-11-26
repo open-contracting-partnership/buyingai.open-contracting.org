@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ChapterContent } from "@/components/ChapterContent";
 import { ChapterLayout } from "@/components/ChapterLayout";
 import { ChapterTitle, plainText } from "@/components/ChapterTitle";
-import { CollapsibleInitializer } from "@/components/CollapsibleInitializer";
 import { SITE_URL } from "@/lib/links";
 import {
   type ChapterPageProps,
@@ -80,8 +79,6 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
         <article className="bg-white rounded-lg shadow-sm p-4 sm:p-8 pt-12 lg:p-12 mb-8">
           <ChapterContent content={chapter.content} highlightColor={sectionColor.bg} />
         </article>
-
-        <CollapsibleInitializer />
 
         {/* Navigation */}
         <div className="flex justify-between items-center">

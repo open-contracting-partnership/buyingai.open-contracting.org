@@ -253,7 +253,7 @@ export function ChapterContent({ content, highlightColor, print = false }: Chapt
 
   return (
     <div className={print ? `${PROSE_CLASSES} print-prose` : PROSE_CLASSES}>
-      {processChapterContent(content).map((part, index) => {
+      {processChapterContent(content, print).map((part, index) => {
         if (part.type === "image") {
           return (
             <img
