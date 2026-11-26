@@ -1,6 +1,3 @@
-import type { Heading, Root } from "mdast";
-import { visit } from "unist-util-visit";
-
 export type ContentPart =
   | { type: "markdown"; content: string }
   | { type: "image"; url: string; alt: string }
@@ -88,42 +85,4 @@ export function processChapterContent(content: string): ContentPart[] {
   }
 
   return parts;
-}
-
-// mdast-util-to-hast copies hProperties to the HTML element.
-declare module "mdast" {
-  interface HeadingData {
-    hProperties?: { id?: string };
-  }
-}
-
-// Remark plugin to set a heading's ID from a trailing "{#id}".
-export function remarkHeadingIds() {
-  return (tree: Root) => {
-    visit(tree, "heading", (node: Heading) => {
-      const newChildren: Heading["children"] = [];
-      let foundId: string | null = null;
-
-      for (let i = node.children.length - 1; i >= 0; i--) {
-        const child = node.children[i];
-        if (child.type === "text" && !foundId) {
-          const match = child.value.match(/(.+?)\s*\{#([^}]+)\}\s*$/);
-          if (match) {
-            foundId = match[2];
-            const textWithoutId = match[1].trim();
-            if (textWithoutId) {
-              newChildren.unshift({ ...child, value: textWithoutId });
-            }
-            continue;
-          }
-        }
-        newChildren.unshift(child);
-      }
-
-      if (foundId) {
-        node.children = newChildren;
-        node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id: foundId } };
-      }
-    });
-  };
 }

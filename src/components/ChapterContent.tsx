@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm";
 import procurementPathwaysData from "@/app/data/procurement-pathways.json";
 import { CustomTable } from "@/components/CustomTable";
 import ProcurementPathways from "@/components/ProcurementPathways";
-import { processChapterContent, remarkHeadingIds } from "@/lib/chapter-content";
+import { processChapterContent } from "@/lib/chapter-content";
 
 interface ChapterContentProps {
   content: string;
@@ -192,9 +192,7 @@ function renderPre({ children }: React.ComponentProps<"pre"> & ExtraProps) {
             icon ? "ml-16" : ""
           }`}
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm, remarkHeadingIds]}>
-            {title ? `### ${title}\n\n${body}` : body}
-          </ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{title ? `### ${title}\n\n${body}` : body}</ReactMarkdown>
         </div>
       </div>
     );
@@ -278,7 +276,7 @@ export function ChapterContent({ content, highlightColor, print = false }: Chapt
         return (
           <ReactMarkdown
             key={`markdown-${index}`}
-            remarkPlugins={[remarkGfm, remarkHeadingIds]}
+            remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}
             components={components}
           >
