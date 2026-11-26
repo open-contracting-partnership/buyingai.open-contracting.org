@@ -226,16 +226,18 @@ article img {
     color: #000;
   }
 
-  .print-content {
+  .print-prose {
     color: #000;
+    font-size: 12pt;
+    line-height: 1.6;
   }
 
-  .print-content h1,
-  .print-content h2,
-  .print-content h3,
-  .print-content h4,
-  .print-content h5,
-  .print-content h6 {
+  .print-prose h1,
+  .print-prose h2,
+  .print-prose h3,
+  .print-prose h4,
+  .print-prose h5,
+  .print-prose h6 {
     color: #000;
     page-break-after: avoid;
     margin-top: 20pt;
@@ -243,29 +245,54 @@ article img {
     font-family: "GT Eesti Display", Arial, Helvetica, sans-serif;
   }
 
-  .print-content p {
+  .print-prose h1 {
+    font-size: 24pt;
     margin-bottom: 12pt;
   }
 
-  .print-content p,
-  .print-content li {
+  .print-prose h2 {
+    font-size: 20pt;
+    margin-top: 18pt;
+  }
+
+  .print-prose h3 {
+    font-size: 16pt;
+    margin-top: 16pt;
+    margin-bottom: 8pt;
+  }
+
+  .print-prose p {
+    margin-bottom: 12pt;
+  }
+
+  .print-prose p,
+  .print-prose li {
     orphans: 3;
     widows: 3;
   }
 
-  .print-content img {
+  .print-prose ul,
+  .print-prose ol {
+    margin-bottom: 12pt;
+  }
+
+  .print-prose table {
+    margin: 12pt 0;
+  }
+
+  .print-prose img {
     max-width: 100%;
     height: auto;
     page-break-inside: avoid;
   }
 
   /* Keep rows and items whole, rather than whole tables and lists, which can be longer than a page. */
-  .print-content tr,
-  .print-content li {
+  .print-prose tr,
+  .print-prose li {
     page-break-inside: avoid;
   }
 
-  .print-content blockquote {
+  .print-prose blockquote {
     page-break-inside: avoid;
     border-left: 4pt solid #d6e100;
     padding-left: 12pt;
@@ -284,7 +311,6 @@ article img {
   }
 
   /* Ensure content images are visible when printing (but not logos) */
-  .print-content img,
   .prose img,
   article img {
     filter: none !important;
@@ -292,42 +318,6 @@ article img {
     opacity: 1 !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
-  }
-
-  .print-prose {
-    font-size: 12pt;
-    line-height: 1.6;
-  }
-
-  .print-prose h1 {
-    font-size: 24pt;
-    margin-top: 20pt;
-    margin-bottom: 12pt;
-  }
-
-  .print-prose h2 {
-    font-size: 20pt;
-    margin-top: 18pt;
-    margin-bottom: 10pt;
-  }
-
-  .print-prose h3 {
-    font-size: 16pt;
-    margin-top: 16pt;
-    margin-bottom: 8pt;
-  }
-
-  .print-prose p {
-    margin-bottom: 12pt;
-  }
-
-  .print-prose ul,
-  .print-prose ol {
-    margin-bottom: 12pt;
-  }
-
-  .print-prose table {
-    margin: 12pt 0;
   }
 
   /* Expand all collapsible content when printing */

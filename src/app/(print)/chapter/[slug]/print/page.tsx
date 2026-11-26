@@ -31,7 +31,7 @@ export default async function PrintPage({ params }: ChapterPageProps) {
   return (
     <div className="min-h-screen bg-white print-view-container">
       <main className="print-content-wrapper px-8 py-8 max-w-4xl mx-auto">
-        <article className="print-content">
+        <article>
           <ChapterContent content={chapter.content} highlightColor={sectionColor.bg} print />
         </article>
       </main>
