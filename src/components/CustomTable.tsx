@@ -431,32 +431,26 @@ export function CustomTable({ children }: CustomTableProps) {
       // Group consecutive li elements into ul elements
       const grouped: React.ReactNode[] = [];
       let currentBullets: React.ReactElement[] = [];
+      const flushBullets = () => {
+        if (currentBullets.length > 0) {
+          grouped.push(
+            <ul key={`ul-${grouped.length}`} className={BULLET_LIST_CLASS}>
+              {currentBullets}
+            </ul>,
+          );
+          currentBullets = [];
+        }
+      };
 
       elements.forEach((element) => {
         if (React.isValidElement(element) && element.type === "li") {
           currentBullets.push(element);
         } else {
-          // Flush current bullets
-          if (currentBullets.length > 0) {
-            grouped.push(
-              <ul key={`ul-${grouped.length}`} className={BULLET_LIST_CLASS}>
-                {currentBullets}
-              </ul>,
-            );
-            currentBullets = [];
-          }
+          flushBullets();
           grouped.push(element);
         }
       });
-
-      // Flush remaining bullets
-      if (currentBullets.length > 0) {
-        grouped.push(
-          <ul key={`ul-${grouped.length}`} className="!list-disc !pl-5 !space-y-2">
-            {currentBullets}
-          </ul>,
-        );
-      }
+      flushBullets();
 
       return <>{grouped}</>;
     }
