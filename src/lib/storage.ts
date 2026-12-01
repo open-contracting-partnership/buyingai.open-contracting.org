@@ -8,10 +8,12 @@ export function readStorage(storage: () => Storage, key: string): string | null 
   }
 }
 
-export function writeStorage(storage: () => Storage, key: string, value: string) {
+// Return whether the value is saved.
+export function writeStorage(storage: () => Storage, key: string, value: string): boolean {
   try {
     storage().setItem(key, value);
+    return true;
   } catch {
-    // The value isn't saved.
+    return false;
   }
 }

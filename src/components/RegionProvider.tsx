@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type React from "react";
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import termsData from "@/app/data/terms.json";
 import { readStorage, writeStorage } from "@/lib/storage";
 import { findTerms, forEachTextNode } from "@/lib/text-terms";
@@ -18,8 +18,33 @@ const REGION_TERMS: Record<Region, { term: string; value: string }[]> = {
 // The class that hides the pre-rendered content until the saved region's terms replace its US terms.
 const PENDING_CLASS = "region-pending";
 
-// Add the class before the content is first painted.
-const PENDING_SCRIPT = `try{localStorage.getItem("region")==="GLOBAL"&&document.documentElement.classList.add("${PENDING_CLASS}")}catch(e){}`;
+// The query string parameter that sets the region, like "?region=global".
+const PARAM = "region";
+
+// Add the class before the content is first painted, if the URL or the saved region is GLOBAL.
+const PENDING_SCRIPT = `try{var r=(new URLSearchParams(location.search).get("${PARAM}")||"").toUpperCase();if(r!=="US"&&r!=="GLOBAL")r=localStorage.getItem("region");r==="GLOBAL"&&document.documentElement.classList.add("${PENDING_CLASS}")}catch(e){}`;
+
+function isRegion(value: string | null | undefined): value is Region {
+  return value === "US" || value === "GLOBAL";
+}
+
+function urlRegion(): Region | null {
+  const value = new URLSearchParams(window.location.search).get(PARAM)?.toUpperCase();
+  return isRegion(value) ? value : null;
+}
+
+// Set the region in the URL, keeping its other parts.
+function setUrlRegion(region: Region) {
+  const url = new URL(window.location.href);
+  if (region === "GLOBAL") {
+    url.searchParams.set(PARAM, "global");
+  } else {
+    url.searchParams.delete(PARAM);
+  }
+  if (url.href !== window.location.href) {
+    window.history.replaceState(null, "", url);
+  }
+}
 
 interface RegionContextType {
   region: Region;
@@ -31,19 +56,41 @@ const RegionContext = createContext<RegionContextType | undefined>(undefined);
 export function RegionProvider({ children }: { children: React.ReactNode }) {
   // Start with the region of the pre-rendered HTML, to hydrate without a mismatch.
   const [region, setRegionState] = useState<Region>("US");
+  // Whether to keep the region in the URL, because the browser doesn't save it.
+  const inUrl = useRef(false);
+  const pathname = usePathname();
 
-  // Restore the saved region after hydration, before painting.
+  const setRegion = (newRegion: Region) => {
+    setRegionState(newRegion);
+    if (!writeStorage(() => localStorage, "region", newRegion)) {
+      inUrl.current = true;
+    }
+    if (inUrl.current || urlRegion()) {
+      setUrlRegion(newRegion);
+    }
+  };
+
+  // Set the URL's region, or restore the saved region, after hydration, before painting.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Run once.
   useLayoutEffect(() => {
+    const linkedRegion = urlRegion();
+    if (linkedRegion) {
+      setRegion(linkedRegion);
+      return;
+    }
     const savedRegion = readStorage(() => localStorage, "region");
-    if (savedRegion === "US" || savedRegion === "GLOBAL") {
+    if (isRegion(savedRegion)) {
       setRegionState(savedRegion);
     }
   }, []);
 
-  const setRegion = (newRegion: Region) => {
-    setRegionState(newRegion);
-    writeStorage(() => localStorage, "region", newRegion);
-  };
+  // Keep the region in each new page's URL, once the router has updated it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: The URL changes with the pathname.
+  useEffect(() => {
+    if (inUrl.current) {
+      setUrlRegion(region);
+    }
+  }, [region, pathname]);
 
   return (
     <RegionContext.Provider value={{ region, setRegion }}>
