@@ -4,8 +4,16 @@
     "GLOBAL": "call for tenders"
   },
   {
+    "US": "solicitations",
+    "GLOBAL": "calls for tenders"
+  },
+  {
     "US": "bid",
     "GLOBAL": "tender"
+  },
+  {
+    "US": "bids",
+    "GLOBAL": "tenders"
   },
   {
     "US": "Request for Information (RFI)",
@@ -34,5 +42,9 @@
   {
     "US": "RFP",
     "GLOBAL": "tender notice"
+  },
+  {
+    "US": "RFPs",
+    "GLOBAL": "tender notices"
   }
 ]
