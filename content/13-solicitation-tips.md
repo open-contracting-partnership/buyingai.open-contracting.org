@@ -34,7 +34,7 @@ These tips can help if you are seeking to customize or build an AI solution.
 * **Scoring rubric**: Assign weights to elements like security and compliance, disclosure, model performance and evaluation, support and maintenance, and pricing/value.   
 * **Guarantee period:** Include a guarantee period to help ensure that the vendor will fix issues early on to meet your specifications. 
 
-#### **In line with good procurement practices, make sure to keep your RFP long enough to enable vendors to prepare thoughtful responses, and spend time and budget to spread the word to vendors whom you might want to attract.**
+#### **In line with good procurement practices, make sure to keep your RFP open long enough to enable vendors to prepare thoughtful responses, and spend time and budget to spread the word to vendors whom you might want to attract.**
 
 ```
 ---

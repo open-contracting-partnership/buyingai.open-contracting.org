@@ -70,9 +70,9 @@ DTA also keeps their policy documents live, so that they are able to update them
 
 **What they bought:** AI application services and support for the Italian National Health System (SSN), valued at $770 million over the next 6 years.
 
-**Procurement procedure:** RFP framework agreement for AI application services.
+**Procurement procedure:** Multi-vendor framework agreement for AI application services, awarded through an open procedure.
 
-**What worked well:** Using a simplified procurement model to enable AI application services to be directly ordered from vendors, while Gen AI LMM models and cloud infrastructure/services are made through separate call-offs. This leverages existing government frameworks for cloud services, eliminating the need to specify cloud infrastructure and AI service requirements.
+**What worked well:** Using a simplified procurement model to enable AI application services to be directly ordered from vendors, while GenAI LLMs and cloud infrastructure/services are made through separate call-offs. This leverages existing government frameworks for cloud services, eliminating the need to specify cloud infrastructure and AI service requirements.
 
 **What was harder:** Identifying the right consortium of companies (Temporary Association of Companies) to cover the full spectrum of services, including areas like AI, ML, Natural Language Processing/Understanding, Big Data, and SaaS solutions on metadating and ontology creation for the health sector.
 
