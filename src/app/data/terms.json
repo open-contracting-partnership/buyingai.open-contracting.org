@@ -8,11 +8,15 @@
     "GLOBAL": "calls for tenders"
   },
   {
-    "US": "bid",
-    "GLOBAL": "tender"
+    "US": "solicitation documents",
+    "GLOBAL": "tender documents"
   },
   {
     "US": "bids",
+    "GLOBAL": "tenders"
+  },
+  {
+    "US": "solicitation responses",
     "GLOBAL": "tenders"
   },
   {
@@ -20,16 +24,20 @@
     "GLOBAL": "Preliminary Market Consultation (PMC)"
   },
   {
+    "US": "RFI",
+    "GLOBAL": "PMC"
+  },
+  {
+    "US": "RFIs",
+    "GLOBAL": "PMCs"
+  },
+  {
     "US": "supplier",
     "GLOBAL": "awarded supplier"
   },
   {
     "US": "task orders",
-    "GLOBAL": "call‑off contract"
-  },
-  {
-    "US": "best value",
-    "GLOBAL": "MEAT"
+    "GLOBAL": "call-off contracts"
   },
   {
     "US": "challenge-based procurement",
@@ -41,10 +49,22 @@
   },
   {
     "US": "RFP",
-    "GLOBAL": "tender notice"
+    "GLOBAL": "call for tenders"
   },
   {
-    "US": "RFPs",
-    "GLOBAL": "tender notices"
+    "US": "Request for Proposals (RFP)",
+    "GLOBAL": "call for tenders"
+  },
+  {
+    "US": "requests for proposals",
+    "GLOBAL": "calls for tenders"
+  },
+  {
+    "US": "request for information",
+    "GLOBAL": "preliminary market consultation"
+  },
+  {
+    "US": "requests for information",
+    "GLOBAL": "preliminary market consultations"
   }
 ]
