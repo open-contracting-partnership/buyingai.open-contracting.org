@@ -32,10 +32,11 @@ function escapeRegex(str: string): string {
 }
 
 // Find the whole-word, case-insensitive matches of the terms in the text, preferring longer terms, in order.
+// Use lookarounds, not \b, which fails at a term's punctuation, like "(RFI)" followed by a space.
 export function findTerms<T>(text: string, terms: { term: string; value: T }[]): TermMatch<T>[] {
   const matches: TermMatch<T>[] = [];
   for (const { term, value } of [...terms].sort((a, b) => b.term.length - a.term.length)) {
-    for (const match of text.matchAll(new RegExp(`\\b${escapeRegex(term)}\\b`, "gi"))) {
+    for (const match of text.matchAll(new RegExp(`(?<!\\w)${escapeRegex(term)}(?!\\w)`, "gi"))) {
       const end = match.index + match[0].length;
       if (!matches.some((m) => match.index < m.index + m.length && end > m.index)) {
         matches.push({ index: match.index, length: match[0].length, value });
