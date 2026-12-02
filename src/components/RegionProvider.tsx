@@ -9,11 +9,11 @@ import { findTerms, forEachTextNode } from "@/lib/text-terms";
 
 type Region = "US" | "GLOBAL";
 
-// Each region's terms, replacing the other region's. The terms are written as in the middle of a sentence.
-const REGION_TERMS: Record<Region, { term: string; value: string }[]> = {
-  US: termsData.map((mapping) => ({ term: mapping.GLOBAL, value: mapping.US })),
-  GLOBAL: termsData.map((mapping) => ({ term: mapping.US, value: mapping.GLOBAL })),
-};
+// The US terms and their GLOBAL replacements, written as in the middle of a sentence.
+const GLOBAL_TERMS = termsData.map((mapping) => ({ term: mapping.US, value: mapping }));
+
+// The class of the elements that hold a replaced term, with its US and GLOBAL text in data attributes.
+const TERM_CLASS = "region-term";
 
 // The class that hides the pre-rendered content until the saved region's terms replace its US terms.
 const PENDING_CLASS = "region-pending";
@@ -115,7 +115,7 @@ function matchCase(replacement: string, replaced: string, term: string, before: 
   return capitalized ? replacement.charAt(0).toUpperCase() + replacement.slice(1) : replacement;
 }
 
-// Replace the other region's terms in the content, when the region or page changes.
+// Replace the US terms in the content with the GLOBAL terms, or restore them, when the region or page changes.
 function AutoRegionWrapper({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { region } = useRegion();
@@ -123,30 +123,41 @@ function AutoRegionWrapper({ children }: { children: React.ReactNode }) {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: The content changes with the pathname.
   useLayoutEffect(() => {
-    if (!containerRef.current) {
+    const container = containerRef.current;
+    if (!container) {
       return;
     }
-    const terms = REGION_TERMS[region].map(({ term, value }) => ({ term, value: { term, value } }));
-    forEachTextNode(containerRef.current, ["no-region-replace", "glossary-term"], (node) => {
+    for (const element of container.querySelectorAll<HTMLElement>(`.${TERM_CLASS}`)) {
+      element.textContent = (region === "GLOBAL" ? element.dataset.global : element.dataset.us) ?? "";
+    }
+    if (region === "US") {
+      return;
+    }
+    forEachTextNode(container, ["no-region-replace", "glossary-term", TERM_CLASS], (node) => {
       const text = node.textContent ?? "";
-      const matches = findTerms(text, terms);
+      const matches = findTerms(text, GLOBAL_TERMS);
       if (matches.length === 0) {
         return;
       }
-      let newText = "";
+      const fragment = document.createDocumentFragment();
+      let before = "";
       let lastIndex = 0;
       for (const { index, length, value } of matches) {
         const replaced = text.substring(index, index + length);
-        newText +=
-          text.substring(lastIndex, index) +
-          matchCase(value.value, replaced, value.term, newText + text.substring(lastIndex, index));
+        before += text.substring(lastIndex, index);
+        const element = document.createElement("span");
+        element.className = TERM_CLASS;
+        element.dataset.us = replaced;
+        element.dataset.global = matchCase(value.GLOBAL, replaced, value.US, before);
+        element.textContent = element.dataset.global;
+        fragment.append(text.substring(lastIndex, index), element);
+        before += element.dataset.global;
         lastIndex = index + length;
       }
-      node.textContent = newText + text.substring(lastIndex);
+      fragment.append(text.substring(lastIndex));
+      node.replaceWith(fragment);
     });
-    if (region === "GLOBAL") {
-      document.documentElement.classList.remove(PENDING_CLASS);
-    }
+    document.documentElement.classList.remove(PENDING_CLASS);
   }, [region, pathname]);
 
   return (
