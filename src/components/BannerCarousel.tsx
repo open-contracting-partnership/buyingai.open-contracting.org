@@ -40,6 +40,22 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
     }
   };
 
+  // On mobile, scroll the carousel to show all of an opened section, once it has widened.
+  const showSection = (event: React.TransitionEvent<HTMLDivElement>) => {
+    const container = containerRef.current;
+    if (!isMobile || !container || event.target !== event.currentTarget || event.propertyName !== "width") {
+      return;
+    }
+    const padding = 16;
+    const card = event.currentTarget.getBoundingClientRect();
+    const bounds = container.getBoundingClientRect();
+    if (card.right > bounds.right - padding) {
+      container.scrollBy({ left: card.right - bounds.right + padding, behavior: "smooth" });
+    } else if (card.left < bounds.left + padding) {
+      container.scrollBy({ left: card.left - bounds.left - padding, behavior: "smooth" });
+    }
+  };
+
   // Move focus into a section opened from the keyboard, since its button is replaced.
   useEffect(() => {
     const sectionNumber = focusSectionRef.current;
@@ -84,6 +100,7 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
               marginLeft: idx > 0 ? overlap : "0",
               zIndex: shouldExpand ? 10 : 5 - idx,
             }}
+            onTransitionEnd={shouldExpand ? showSection : undefined}
           >
             {/* biome-ignore lint/a11y/noStaticElementInteractions: Hover is a shortcut for mouse users. Buttons open sections for everyone. */}
             <div
