@@ -9,5 +9,5 @@ jobs:
     permissions:
       contents: read
     with:
-      # Biome formats JSON files.
+      # Defer indentation to biome format.
       ocds-noindent: "yes"
