@@ -1,6 +1,6 @@
-# About us
+# *About* us
 
-[Open Contracting Partnership](https://www.open-contracting.org/) is a nonprofit organization that supports public sector organizations around the world to get better results from their procurements through leveraging data, cross-sector collaboration, and goal-driven systems change. As part of our work, we collaborate on high-priority technology procurements to make them more human-centered and strategic. Given our technology expertise, partners ask [us](https://www.open-contracting.org/2025/02/06/ocp-feedback-survey-closing-out-2024-and-whats-on-the-agenda-for-2025/) questions around buying AI and resources on how to get the most from their technology.
+[Open Contracting Partnership](https://www.open-contracting.org/) is a nonprofit organization that supports public sector organizations around the world to get better results from their procurements through leveraging data, cross-sector collaboration, and goal-driven systems change. As part of our work, we collaborate on high-priority technology procurements to make them more human-centered and strategic. Given our technology expertise, partners [ask us](https://www.open-contracting.org/2025/02/06/ocp-feedback-survey-closing-out-2024-and-whats-on-the-agenda-for-2025/) questions around buying AI and resources on how to get the most from their technology.
 
 This guidance was originally created and launched in 2025, and is updated on an ongoing basis as the field and technology evolve.
 

@@ -1,4 +1,4 @@
-# How to use this guide
+# *How to use* this guide
 
 This guidance can help you no matter where you are on your AI procurement journey. For example, you may refer to this guidance when you’re:
 
