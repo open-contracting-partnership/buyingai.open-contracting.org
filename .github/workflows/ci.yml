@@ -18,5 +18,9 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec tsx scripts/build-content.ts
+      - env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: pnpm exec next typegen
       - run: pnpm exec tsc --noEmit
       - run: node --test

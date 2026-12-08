@@ -41,6 +41,7 @@ The deploy workflow builds the site on each push to `main`, and pushes `out/` to
 ## Test
 
 ```bash
+pnpm exec tsc --noEmit
 node --test
 ```
 
