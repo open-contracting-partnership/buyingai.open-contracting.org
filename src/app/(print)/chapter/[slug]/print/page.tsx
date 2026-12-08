@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ChapterContent } from "@/components/ChapterContent";
 import { plainText } from "@/components/ChapterTitle";
+import { SITE_URL } from "@/lib/links";
 import { type ChapterPageProps, getChapterBySlug, getChapterColor, getChapterParams } from "@/lib/markdown";
 
 export async function generateStaticParams() {
@@ -14,7 +15,10 @@ export async function generateMetadata({ params }: ChapterPageProps) {
   if (!chapter) {
     return {};
   }
-  return { title: `${plainText(chapter.title)} - Buying AI` };
+  return {
+    title: `${plainText(chapter.title)} - Buying AI`,
+    alternates: { canonical: `${SITE_URL}/chapter/${slug}` },
+  };
 }
 
 export default async function PrintPage({ params }: ChapterPageProps) {
