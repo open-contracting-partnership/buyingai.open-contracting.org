@@ -1,10 +1,10 @@
 # Buying AI: Tips and tools for public procurement
 
 1. Introduction
-   1. Insights on AI adoption
-   3. Why we wrote this guidance  
-   4. Who this guidance is for  
-   5. How to use this guidance  
+   1. Why procurement matters
+   2. Who this guide is for
+   3. How to use this guide
+   4. About us
 2. AI readiness  
    1. AI basics  
    2. AI readiness in the public sector  

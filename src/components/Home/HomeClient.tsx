@@ -67,7 +67,7 @@ export default function HomeClient({ structure, tocContent }: HomeClientProps) {
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{paragraphs.join("\n\n")}</ReactMarkdown>
           </div>
           <Link
-            href="/chapter/01-insights-on-ai-adoption#content"
+            href="/chapter/01-why-procurement-matters#content"
             className="inline-flex mt-8 py-2 pl-3 pr-8 gap-x-2.5 bg-[#AFCB4E] text-black rounded hover:bg-[#AFCB4E] transition-colors text-lg lg:text-xl uppercase font-bold font-gteesti-pro-display"
           >
             <Image src={arrowLeft} alt="Arrow left" width={28.2} height={28.2} />
