@@ -1,0 +1,13 @@
+# Introduction chapters renamed in December 2026
+/chapter/01-insights-on-ai-adoption /chapter/01-why-procurement-matters 301
+/chapter/01-insights-on-ai-adoption/print /chapter/01-why-procurement-matters/print 301
+/pdfs/01-insights-on-ai-adoption.pdf /pdfs/01-why-procurement-matters.pdf 301
+/chapter/02-why-we-wrote-this-guidance /chapter/01-why-procurement-matters 301
+/chapter/02-why-we-wrote-this-guidance/print /chapter/01-why-procurement-matters/print 301
+/pdfs/02-why-we-wrote-this-guidance.pdf /pdfs/01-why-procurement-matters.pdf 301
+/chapter/03-who-this-guidance-is-for /chapter/02-who-this-guide-is-for 301
+/chapter/03-who-this-guidance-is-for/print /chapter/02-who-this-guide-is-for/print 301
+/pdfs/03-who-this-guidance-is-for.pdf /pdfs/02-who-this-guide-is-for.pdf 301
+/chapter/04-how-to-use-this-guidance /chapter/03-how-to-use-this-guide 301
+/chapter/04-how-to-use-this-guidance/print /chapter/03-how-to-use-this-guide/print 301
+/pdfs/04-how-to-use-this-guidance.pdf /pdfs/03-how-to-use-this-guide.pdf 301
