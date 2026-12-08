@@ -38,6 +38,12 @@ The PDFs' page header uses GT Eesti Text if it's installed. Otherwise, it falls 
 
 The deploy workflow builds the site on each push to `main`, and pushes `out/` to the `gh-pages` branch, which Cloudflare Pages serves.
 
+## Test
+
+```bash
+node --test
+```
+
 ## Accessibility
 
 Install Chrome for Pa11y, build the site (without PDFs) and serve it:
@@ -47,15 +53,15 @@ pnpm exec puppeteer browsers install chrome
 pnpm exec tsx scripts/serve.ts
 ```
 
-Check the sitemap's pages, and the pages in `pa11y.default.js`, for errors, then warnings, as in the `a11y.yml` workflow. Repeat each command with `pa11y.mobile.js`:
+Check the sitemap's pages, and the pages in `pa11y.default.cjs`, for errors, then warnings, as in the `a11y.yml` workflow. Repeat each command with `pa11y.mobile.cjs`:
 
 ```bash
-env PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.js -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
-env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.js -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
-env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=hideElements pnpm exec pa11y-ci -c pa11y.default.js -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
+env PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
+env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
+env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=hideElements pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
 ```
 
-Omit `PA11Y_SUPPRESS_KNOWN_WARNINGS` to review all warnings, including the known warnings in `pa11y.default.js`.
+Omit `PA11Y_SUPPRESS_KNOWN_WARNINGS` to review all warnings, including the known warnings in `pa11y.default.cjs`.
 
 ## Content
 
