@@ -147,7 +147,7 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
                                 } text-black/80 hover:text-black transition-colors group`}
                               >
                                 <span className={`font-mono ${isMobile ? "text-sm" : "text-base"}`}>{chIdx + 1}.</span>
-                                <span className="flex-1 line-clamp-2">{ch.title}</span>
+                                <span className="flex-1">{ch.title}</span>
                                 {!isMobile && (
                                   <ArrowUpRight className="size-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 )}
