@@ -32,10 +32,6 @@
     "GLOBAL": "PMCs"
   },
   {
-    "US": "supplier",
-    "GLOBAL": "awarded supplier"
-  },
-  {
     "US": "task orders",
     "GLOBAL": "call-off contracts"
   },
