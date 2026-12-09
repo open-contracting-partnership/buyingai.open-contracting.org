@@ -81,6 +81,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Fill any space outside the body, like a fraction of a pixel below the footer, with the header and footer's color. */
+@media screen {
+  html {
+    background: #3d393d;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
