@@ -1,42 +1,48 @@
 # BuyingAI: Tips and tools for public procurement
 
-The website at <https://buyingai.open-contracting.org>: a Next.js static site that renders the guidance's Markdown chapters, and a PDF of each chapter.
+The website at <https://buyingai.open-contracting.org>: a Jekyll site that renders the guidance's Markdown chapters, and a PDF of each chapter.
 
 ## Getting started
 
-Install [Node](https://nodejs.org) 24 and [pnpm](https://pnpm.io). To build the PDFs, install [Google Chrome](https://www.google.com/chrome/).
+Install [Ruby](https://www.ruby-lang.org) 4, [Node](https://nodejs.org) 24 and [pnpm](https://pnpm.io). To build the PDFs, install [Google Chrome](https://www.google.com/chrome/).
 
 Install dependencies:
 
 ```bash
+bundle install
 pnpm install
 ```
 
-Generate the chapters structure from `content/`:
+Build the site to `_site/`, then serve it as Cloudflare Pages does, and open <http://localhost:8000>:
 
 ```bash
-pnpm exec tsx scripts/build-content.ts
+scripts/build.sh
+pnpm exec tsx scripts/serve.ts
 ```
 
-Run the development server, and open <http://localhost:3000>:
+`jekyll serve` doesn't serve `/chapter/slug` from `chapter/slug.html`, since the `chapter/slug/` directory (with the print page) takes precedence.
+
+To rebuild the pages and the stylesheet as you edit, run each in another terminal:
 
 ```bash
-pnpm exec next dev --turbopack
+bundle exec jekyll build --watch
+pnpm exec tailwindcss --input assets/css/main.css --output _site/assets/css/main.css --watch
 ```
 
 ## Build
 
-Generate the content, build the static site to `out/`, and print each chapter's print page to `out/pdfs/`:
+Build the site, then print each chapter's print page to `_site/pdfs/`:
 
 ```bash
-pnpm exec tsx scripts/build-content.ts
-pnpm exec next build --turbopack
+scripts/build.sh
 pnpm exec tsx scripts/build-pdfs.ts
 ```
 
+Google Analytics is included only when `JEKYLL_ENV=production`.
+
 The PDFs' page header uses GT Eesti Text if it's installed. Otherwise, it falls back to Helvetica or Arial. The deploy workflow installs it with `scripts/install-fonts.py`.
 
-The deploy workflow builds the site on each push to `main`, and pushes `out/` to the `gh-pages` branch, which Cloudflare Pages serves.
+The deploy workflow builds the site on each pull request and push. On a push to `main`, it pushes `_site/` to the `gh-pages` branch, which Cloudflare Pages serves.
 
 ## Test
 
@@ -51,6 +57,7 @@ Install Chrome for Pa11y, build the site (without PDFs) and serve it:
 
 ```bash
 pnpm exec puppeteer browsers install chrome
+scripts/build.sh
 pnpm exec tsx scripts/serve.ts
 ```
 
@@ -66,19 +73,68 @@ Omit `PA11Y_SUPPRESS_KNOWN_WARNINGS` to review all warnings, including the known
 
 ## Content
 
-`content/00-toc.md` sets the sections and the order of chapters.
+`_data/sections.yml` sets the sections, the order of chapters, and each chapter's label in the navigation.
 
-Each other file in `content/` is a chapter: `slug.md`, served at `/chapter/slug` if it's in `00-toc.md`. It starts with a `# Title` heading. Its line in `00-toc.md` must start like its slug. The original chapters' slugs start with a number (`NN-slug.md`), which is only part of their URLs; new chapters don't need one.
+Each file in `_chapters/` is a chapter: `slug.md`, served at `/chapter/slug` if it's in `_data/sections.yml`. The build fails if a chapter isn't, or if `_data/sections.yml` names a missing chapter. The original chapters' slugs start with a number (`NN-slug.md`), which is only part of their URLs; new chapters don't need one.
 
-Chapters can use:
+A chapter starts with front matter:
 
-- `#### **Title {.collapsible}**` or `* **Title: {.collapsible}**` to collapse the content that follows, on the website
-- `{#id}` at the end of a heading, to set its ID
-- A fenced code block with `- Who:` and `- What:` lines, for the box at the start of a chapter
-- A fenced code block with `icon` and `background` front matter, or with a heading and bullets, for a callout box
-- `[PROCUREMENT_PATHWAYS]`, for the table in `src/app/data/procurement-pathways.json`
+```yaml
+---
+title: Ways to _buy AI_ # Markdown: emphasis is highlighted in the section's color
+subtitle: Or, tips for… # optional
+who: Procurement, project, and technology teams # optional, the box at the start of the chapter
+what: Description of AI use cases… # optional, also the page's description
+---
+```
 
-When copying Markdown from Google Docs, check line breaks, image links and headings.
+Its body is Markdown ([kramdown](https://kramdown.gettalong.org/syntax.html)), with these tags:
+
+- A callout box. The icon is a file in `icons/`. Add `grey` for a grey background.
+
+  ```liquid
+  {% callout lightbulb grey %}
+  ### Title
+
+  Markdown
+  {% endcallout %}
+  ```
+
+- A collapsible section, open in the PDFs. Use `indented:` for a section within a list.
+
+  ```liquid
+  {% collapsible Title %}
+  Markdown
+  {% endcollapsible %}
+  ```
+
+- A table, whose body is YAML. `title`, `description` and `headers` are optional. Each cell is Markdown, so a cell can hold paragraphs and lists.
+
+  ```liquid
+  {% table %}
+  title: 'Contract management: Key questions'
+  headers:
+  - Team
+  - Questions
+  rows:
+  - - '**Procurement**'
+    - |-
+      - Is the vendor meeting our milestones?
+      - Are we paying the vendor in a timely manner?
+  {% endtable %}
+  ```
+
+- The procurement pathways chart, from `_data/procurement_pathways.json`:
+
+  ```liquid
+  {% include procurement-pathways.html %}
+  ```
+
+To set a heading's ID, end it with `{#id}`.
+
+When copying Markdown from Google Docs, check line breaks, image links and headings, and convert boxes, collapsible sections and tables to these tags.
+
+In the Global region, the website replaces the US terms in `_data/terms.json`. `node --test` checks that each term occurs in the chapters.
 
 ## License
 

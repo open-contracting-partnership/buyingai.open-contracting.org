@@ -1,7 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["pa11y.*.cjs", "test/**/*.test.js", "assets/js/*.js", "assets/css/main.css", "scripts/*.ts"],
-  "ignore": ["src/**"],
   // Run by scripts/build.sh.
   "ignoreDependencies": ["@tailwindcss/cli"]
 }

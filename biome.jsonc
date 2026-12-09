@@ -43,44 +43,6 @@
           }
         }
       }
-    },
-    {
-      "includes": ["src/components/ChapterContent.tsx", "src/components/CustomTable.tsx"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            // Server components, rendered once at build time, never reconcile their lists.
-            "noArrayIndexKey": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/components/ChapterContent.tsx"],
-      "linter": {
-        "rules": {
-          "performance": {
-            // The static export can't optimize images, and Markdown images have no dimensions.
-            "noImgElement": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/components/ChapterLayout.tsx"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "useExhaustiveDependencies": {
-              "level": "error",
-              "options": {
-                // Effects re-run when the chapter or content changes.
-                "reportUnnecessaryDependencies": false
-              }
-            }
-          }
-        }
-      }
     }
   ]
 }
