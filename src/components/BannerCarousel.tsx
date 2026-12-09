@@ -11,12 +11,23 @@ interface BannerCarouselProps {
   structure: SectionsStructure;
 }
 
+// The carousel's padding (p-4), and the space to leave between an opened section and the carousel's edge.
+const PADDING = 16;
+
+// A section's width and left margin, in pixels. Sections overlap, except an expanded section on mobile.
+function sectionLayout(isMobile: boolean, isExpanded: boolean, isFirst: boolean) {
+  const width = isMobile ? (isExpanded ? 320 : 100) : isExpanded ? 400 : 120;
+  const marginLeft = isFirst ? 0 : isMobile ? (isExpanded ? 12 : -20) : isExpanded ? -20 : -40;
+  return { width, marginLeft };
+}
+
 export function BannerCarousel({ structure }: BannerCarouselProps) {
   const [hoveredSection, setHoveredSection] = useState<number | null>(null);
   const [clickedSection, setClickedSection] = useState<number | null>(null);
   const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
   const focusSectionRef = useRef<number | null>(null);
+  const clickedSectionRef = useRef<number | null>(null);
 
   // The first section is open initially.
   const initialSection = 1;
@@ -28,31 +39,62 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
     }
   }, [isMobile]);
 
+  // On mobile, scroll the carousel to show all of an opening section, in step with its widening.
+  const showSection = (sectionNumber: number) => {
+    const container = containerRef.current;
+    const index = structure.sections.findIndex((section) => section.number === sectionNumber);
+    const card = container?.children[index];
+    if (!container || !card) {
+      return;
+    }
+
+    // Find the section's position once the sections have resized.
+    let left = PADDING;
+    for (let idx = 0; idx <= index; idx++) {
+      const layout = sectionLayout(true, idx === index, idx === 0);
+      left += layout.marginLeft + (idx < index ? layout.width : 0);
+    }
+    const startWidth = card.getBoundingClientRect().width;
+    const endWidth = sectionLayout(true, true, index === 0).width;
+    const right = left + endWidth;
+
+    const from = container.scrollLeft;
+    let to = from;
+    if (right > from + container.clientWidth - PADDING) {
+      to = right - container.clientWidth + PADDING;
+    } else if (left < from + PADDING) {
+      to = left - PADDING;
+    }
+    if (to === from || startWidth === endWidth) {
+      return;
+    }
+
+    // Scroll by the fraction of the width transition that is complete, so both follow its duration and easing.
+    const step = () => {
+      if (!card.isConnected || clickedSectionRef.current !== sectionNumber) {
+        return;
+      }
+      const width = card.getBoundingClientRect().width;
+      const progress = Math.abs(endWidth - width) < 0.5 ? 1 : (width - startWidth) / (endWidth - startWidth);
+      container.scrollLeft = from + (to - from) * progress;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
   const openSection = (sectionNumber: number, event: React.MouseEvent) => {
     if (isMobile) {
       setClickedSection(sectionNumber);
+      clickedSectionRef.current = sectionNumber;
+      showSection(sectionNumber);
     } else {
       setHoveredSection(sectionNumber);
     }
     // A click from the keyboard has no mouse clicks (detail is 0).
     if (event.detail === 0) {
       focusSectionRef.current = sectionNumber;
-    }
-  };
-
-  // On mobile, scroll the carousel to show all of an opened section, once it has widened.
-  const showSection = (event: React.TransitionEvent<HTMLDivElement>) => {
-    const container = containerRef.current;
-    if (!isMobile || !container || event.target !== event.currentTarget || event.propertyName !== "width") {
-      return;
-    }
-    const padding = 16;
-    const card = event.currentTarget.getBoundingClientRect();
-    const bounds = container.getBoundingClientRect();
-    if (card.right > bounds.right - padding) {
-      container.scrollBy({ left: card.right - bounds.right + padding, behavior: "smooth" });
-    } else if (card.left < bounds.left + padding) {
-      container.scrollBy({ left: card.left - bounds.left - padding, behavior: "smooth" });
     }
   };
 
@@ -65,6 +107,9 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
     }
   });
 
+  // On mobile, the clicked section is open. On desktop, the hovered section is open, or else the initial section.
+  const expandedSection = isMobile ? clickedSection : (hoveredSection ?? initialSection);
+
   return (
     <div
       ref={containerRef}
@@ -72,35 +117,21 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
     >
       {structure.sections.map((section, idx) => {
         const color = getSectionColor(section.number);
-        const isHovered = hoveredSection === section.number;
-        const isClicked = clickedSection === section.number;
-
-        // Mobile: use clicked state; Desktop: use hover state, fallback to the initial section
-        const shouldExpand = isMobile
-          ? isClicked
-          : hoveredSection !== null
-            ? isHovered
-            : section.number === initialSection;
-
-        // Responsive widths: mobile 320px expanded, 100px collapsed
-        const baseWidth = isMobile ? (shouldExpand ? 320 : 100) : shouldExpand ? 400 : 120;
+        const shouldExpand = section.number === expandedSection;
+        const { width, marginLeft } = sectionLayout(isMobile, shouldExpand, idx === 0);
 
         const firstChapterSlug = section.chapters[0]?.slug;
-
-        // Responsive overlap: better spacing on mobile
-        const overlap = isMobile ? (shouldExpand ? "12px" : "-20px") : shouldExpand ? "-20px" : "-40px";
 
         return (
           <div
             key={section.number}
             className="@container h-full transition-all duration-300 overflow-visible relative"
             style={{
-              width: `${baseWidth}px`,
-              minWidth: `${baseWidth}px`,
-              marginLeft: idx > 0 ? overlap : "0",
+              width: `${width}px`,
+              minWidth: `${width}px`,
+              marginLeft: `${marginLeft}px`,
               zIndex: shouldExpand ? 10 : 5 - idx,
             }}
-            onTransitionEnd={shouldExpand ? showSection : undefined}
           >
             {/* biome-ignore lint/a11y/noStaticElementInteractions: Hover is a shortcut for mouse users. Buttons open sections for everyone. */}
             <div
