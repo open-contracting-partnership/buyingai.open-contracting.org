@@ -57,7 +57,7 @@
       }
     },
     {
-      "includes": ["src/components/ChapterLayout.tsx", "src/hooks/useIntersectionObserver.ts"],
+      "includes": ["src/components/ChapterLayout.tsx"],
       "linter": {
         "rules": {
           "correctness": {
