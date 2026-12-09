@@ -34,7 +34,7 @@ jobs:
       - name: Serve
         shell: bash
         run: |
-          pnpm exec tsx scripts/serve.ts 4100 &
+          python scripts/serve.py _site 4100 &
           sleep 5
       - env:
           PA11Y_STRATEGY: ignore

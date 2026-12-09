@@ -16,7 +16,6 @@ exclude:
   - pnpm-*.yaml
   - scripts
   - test
-  - tsconfig*
   - package.json
   - pyproject.toml
   - uv.lock

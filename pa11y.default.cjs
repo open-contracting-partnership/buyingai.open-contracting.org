@@ -94,7 +94,7 @@ function createDefaults(extraKnownWarnings = []) {
   };
 }
 
-// The Jekyll site, served by: pnpm exec tsx scripts/serve.ts
+// The Jekyll site, served by: uv run scripts/serve.py
 const base = "http://127.0.0.1:4100";
 
 module.exports = {

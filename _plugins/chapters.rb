@@ -1,5 +1,5 @@
 # Connect the chapters in _chapters/ to their sections in _data/sections.yml, and add each chapter's print page, from
-# which scripts/build-pdfs.ts prints its PDF.
+# which scripts/build_pdfs.py prints its PDF.
 module Chapters
   # Markdown emphasis, like "*AI basics*", "Ways to _buy AI_" or "**bold**".
   EMPHASIS = /(\*\*|__|\*|_)(.+?)\1/

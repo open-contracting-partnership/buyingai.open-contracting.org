@@ -4,7 +4,7 @@ The website at <https://buyingai.open-contracting.org>: a Jekyll site that rende
 
 ## Getting started
 
-Install [Ruby](https://www.ruby-lang.org) 4, [Node](https://nodejs.org) 24 and [pnpm](https://pnpm.io). To build the PDFs, install [Google Chrome](https://www.google.com/chrome/).
+Install [Ruby](https://www.ruby-lang.org) 4, [Node](https://nodejs.org) 24, [pnpm](https://pnpm.io) and [uv](https://docs.astral.sh/uv/). To build the PDFs, install [Google Chrome](https://www.google.com/chrome/).
 
 Install dependencies:
 
@@ -17,7 +17,7 @@ Build the site to `_site/`, then serve it as Cloudflare Pages does, and open <ht
 
 ```bash
 scripts/build.sh
-pnpm exec tsx scripts/serve.ts
+uv run scripts/serve.py
 ```
 
 `jekyll serve` doesn't serve `/chapter/slug` from `chapter/slug.html`, since the `chapter/slug/` directory (with the print page) takes precedence.
@@ -35,19 +35,18 @@ Build the site, then print each chapter's print page to `_site/pdfs/`:
 
 ```bash
 scripts/build.sh
-pnpm exec tsx scripts/build-pdfs.ts
+uv run --group pdfs scripts/build_pdfs.py
 ```
 
 Google Analytics is included only when `JEKYLL_ENV=production`.
 
-The PDFs' page header uses GT Eesti Text if it's installed. Otherwise, it falls back to Helvetica or Arial. The deploy workflow installs it with `scripts/install-fonts.py`.
+The PDFs' page header uses GT Eesti Text if it's installed. Otherwise, it falls back to Helvetica or Arial. The deploy workflow installs it with `scripts/install_fonts.py`.
 
 The deploy workflow builds the site on each pull request and push. On a push to `main`, it pushes `_site/` to the `gh-pages` branch, which Cloudflare Pages serves.
 
 ## Test
 
 ```bash
-pnpm exec tsc --noEmit
 node --test
 ```
 
@@ -58,7 +57,7 @@ Install Chrome for Pa11y, build the site (without PDFs) and serve it:
 ```bash
 pnpm exec puppeteer browsers install chrome
 scripts/build.sh
-pnpm exec tsx scripts/serve.ts
+uv run scripts/serve.py
 ```
 
 Check the sitemap's pages, and the pages in `pa11y.default.cjs`, for errors, then warnings, as in the `a11y.yml` workflow. Repeat each command with `pa11y.mobile.cjs`:

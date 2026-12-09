@@ -22,18 +22,17 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install GT Eesti for the PDF page header
         run: |
-          python3 -m venv /tmp/fonts
-          /tmp/fonts/bin/pip install -q fonttools brotli
-          /tmp/fonts/bin/python scripts/install-fonts.py
+          uv run --group pdfs scripts/install_fonts.py
           fc-cache -f
       - name: Build
         env:
           JEKYLL_ENV: production
         run: |
           scripts/build.sh
-          pnpm exec tsx scripts/build-pdfs.ts
+          uv run --group pdfs scripts/build_pdfs.py
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         name: Deploy
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
