@@ -49,7 +49,7 @@ export function serve(port = 0, directory = "_site"): Promise<http.Server> {
 
 // Usage: tsx scripts/serve.ts [port] [directory]
 if (process.argv[1]?.endsWith("serve.ts")) {
-  const port = Number(process.argv[2] ?? 8000);
+  const port = Number(process.argv[2] ?? 4100);
   const directory = process.argv[3] ?? "_site";
   serve(port, directory).then(() => console.log(`Serving ${directory}/ at http://127.0.0.1:${port}`));
 }

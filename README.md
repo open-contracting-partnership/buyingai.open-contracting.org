@@ -13,7 +13,7 @@ bundle install
 pnpm install
 ```
 
-Build the site to `_site/`, then serve it as Cloudflare Pages does, and open <http://localhost:8000>:
+Build the site to `_site/`, then serve it as Cloudflare Pages does, and open <http://127.0.0.1:4100>:
 
 ```bash
 scripts/build.sh
@@ -64,9 +64,9 @@ pnpm exec tsx scripts/serve.ts
 Check the sitemap's pages, and the pages in `pa11y.default.cjs`, for errors, then warnings, as in the `a11y.yml` workflow. Repeat each command with `pa11y.mobile.cjs`:
 
 ```bash
-env PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
-env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
-env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=hideElements pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:8000/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:8000
+env PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:4100/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:4100
+env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=ignore pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:4100/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:4100
+env PA11Y_INCLUDE_WARNINGS=1 PA11Y_SUPPRESS_KNOWN_WARNINGS=1 PA11Y_STRATEGY=hideElements pnpm exec pa11y-ci -c pa11y.default.cjs -s http://127.0.0.1:4100/sitemap.xml -f https://buyingai.open-contracting.org -r http://127.0.0.1:4100
 ```
 
 Omit `PA11Y_SUPPRESS_KNOWN_WARNINGS` to review all warnings, including the known warnings in `pa11y.default.cjs`.

@@ -95,7 +95,7 @@ function createDefaults(extraKnownWarnings = []) {
 }
 
 // The Jekyll site, served by: pnpm exec tsx scripts/serve.ts
-const base = "http://127.0.0.1:8000";
+const base = "http://127.0.0.1:4100";
 
 module.exports = {
   createDefaults,
