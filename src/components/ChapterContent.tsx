@@ -185,8 +185,8 @@ function renderPre({ children }: React.ComponentProps<"pre"> & ExtraProps) {
     const bgColor = background === "grey" || background === "gray" ? "#E5E7EB" : "#F5F7E6";
 
     return (
-      <div className="my-8 -mx-12 px-12 py-6 relative" style={{ backgroundColor: bgColor }}>
-        {icon && <img src={`/icons/${icon}.png`} alt="" className="absolute top-6 left-12 w-12 h-12 !shadow-none" />}
+      <div className="my-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-12 lg:px-12 py-6 relative" style={{ backgroundColor: bgColor }}>
+        {icon && <img src={`/icons/${icon}.png`} alt="" className="absolute top-6 left-4 sm:left-6 lg:left-12 w-12 h-12 !shadow-none" />}
         <div
           className={`prose prose-sm max-w-none prose-headings:font-gteesti-display prose-headings:mb-4 prose-ul:my-2 prose-ul:list-disc prose-ul:pl-5 prose-li:my-1 prose-li:text-gray-700 prose-li:leading-relaxed prose-p:my-2 prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#17736B] prose-a:underline ${
             icon ? "ml-16" : ""
@@ -268,7 +268,7 @@ export function ChapterContent({ content, highlightColor, print = false }: Chapt
         }
         if (part.type === "procurement-pathways") {
           return (
-            <div key={`procurement-pathways-${index}`} className="my-8 -mx-4 sm:-mx-8 lg:-mx-12">
+            <div key={`procurement-pathways-${index}`} className="my-8 -mx-4 sm:-mx-6 lg:-mx-12">
               <ProcurementPathways data={procurementPathwaysData} expanded={print} />
             </div>
           );
