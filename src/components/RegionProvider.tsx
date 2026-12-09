@@ -133,7 +133,7 @@ function AutoRegionWrapper({ children }: { children: React.ReactNode }) {
     if (region === "US") {
       return;
     }
-    forEachTextNode(container, ["no-region-replace", "glossary-term", TERM_CLASS], (node) => {
+    forEachTextNode(container, ["no-region-replace", TERM_CLASS], (node) => {
       const text = node.textContent ?? "";
       const matches = findTerms(text, GLOBAL_TERMS);
       if (matches.length === 0) {

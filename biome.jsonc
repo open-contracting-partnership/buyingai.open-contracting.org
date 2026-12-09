@@ -57,11 +57,7 @@
       }
     },
     {
-      "includes": [
-        "src/components/ChapterLayout.tsx",
-        "src/components/GlossaryProvider.tsx",
-        "src/hooks/useIntersectionObserver.ts"
-      ],
+      "includes": ["src/components/ChapterLayout.tsx", "src/hooks/useIntersectionObserver.ts"],
       "linter": {
         "rules": {
           "correctness": {

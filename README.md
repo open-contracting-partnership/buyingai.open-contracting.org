@@ -12,7 +12,7 @@ Install dependencies:
 pnpm install
 ```
 
-Generate the chapters structure and glossary from `content/`:
+Generate the chapters structure from `content/`:
 
 ```bash
 pnpm exec tsx scripts/build-content.ts
@@ -66,7 +66,7 @@ Omit `PA11Y_SUPPRESS_KNOWN_WARNINGS` to review all warnings, including the known
 
 ## Content
 
-`content/00-toc.md` sets the sections and the order of chapters. `content/glossary.csv` sets the glossary terms.
+`content/00-toc.md` sets the sections and the order of chapters.
 
 Each other file in `content/` is a chapter: `slug.md`, served at `/chapter/slug` if it's in `00-toc.md`. It starts with a `# Title` heading. Its line in `00-toc.md` must start like its slug. The original chapters' slugs start with a number (`NN-slug.md`), which is only part of their URLs; new chapters don't need one.
 

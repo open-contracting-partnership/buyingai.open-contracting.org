@@ -100,76 +100,11 @@ function buildChaptersStructure() {
 }
 
 // ============================================
-// BUILD GLOSSARY
-// ============================================
-
-interface GlossaryTerm {
-  Term: string;
-  Definition: string;
-}
-
-function buildGlossary() {
-  console.log("\n📖 Building glossary...");
-
-  // Read the CSV file
-  const csvPath = path.join(CONTENT_DIRECTORY, "glossary.csv");
-  const csvContent = fs.readFileSync(csvPath, "utf8");
-
-  // Parse CSV
-  const lines = csvContent.split("\n");
-  const glossary: GlossaryTerm[] = [];
-
-  // Skip header line
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-
-    // Parse CSV line (handles quoted fields with commas)
-    const regex = /(?:,|\n|^)("(?:[^"]|"")*"|[^",\n]*|(?:\n|$))/g;
-    const fields: string[] = [];
-    for (const match of line.matchAll(regex)) {
-      let field = match[1];
-      // Remove quotes and unescape double quotes
-      if (field.startsWith('"') && field.endsWith('"')) {
-        field = field.slice(1, -1).replace(/""/g, '"');
-      }
-      fields.push(field);
-    }
-
-    // CSV format: Source, Term, Definition
-    if (fields.length >= 3) {
-      const term = fields[1].trim();
-      const definition = fields[2].trim();
-
-      if (term && definition) {
-        glossary.push({
-          Term: term,
-          Definition: definition,
-        });
-      }
-    }
-  }
-
-  // Sort alphabetically by term
-  glossary.sort((a, b) => a.Term.localeCompare(b.Term));
-
-  // Write to JSON file
-  const outputPath = path.join(process.cwd(), "src", "app", "data", "glossary.json");
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-
-  fs.writeFileSync(outputPath, JSON.stringify(glossary, null, 2), "utf8");
-
-  console.log("✅ Successfully built glossary.json");
-  console.log(`   Terms: ${glossary.length}`);
-}
-
-// ============================================
 // RUN ALL BUILDS
 // ============================================
 
 try {
   buildChaptersStructure();
-  buildGlossary();
   console.log("\n🎉 All content built successfully!\n");
 } catch (error) {
   console.error("\n❌ Error building content:", error);
