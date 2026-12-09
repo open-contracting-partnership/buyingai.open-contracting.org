@@ -3,6 +3,9 @@ layout: base
 body_class: "!bg-[#F2F3F4] overflow-x-hidden"
 analytics: true
 ---
+{%- comment %} If the URL or the saved region is GLOBAL, hide the content until site.js replaces its US terms. {% endcomment %}
+<script>try{var r=(new URLSearchParams(location.search).get("region")||"").toUpperCase();if(r!=="US"&&r!=="GLOBAL")r=localStorage.getItem("region");if(r==="GLOBAL"){document.documentElement.dataset.region=r;document.documentElement.classList.add("region-pending")}}catch(e){}</script>
 {% include header.html %}
 <main>{{ content }}</main>
 {% include footer.html %}
+<script type="module" src="/assets/js/site.js"></script>

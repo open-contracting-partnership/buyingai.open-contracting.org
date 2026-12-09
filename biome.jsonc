@@ -18,6 +18,7 @@
       "!**/*.html",
       // Jekyll's front matter, which Biome can't parse.
       "!index.md",
+      "!assets/js/terms.js",
       // Images, displayed with img.
       "!**/*.svg"
     ]

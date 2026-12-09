@@ -10,7 +10,7 @@
 
       {%- comment %} Desktop {% endcomment %}
       <div class="hidden md:flex items-center gap-4">
-        <div class="relative flex items-center">
+        <div class="relative flex items-center" data-search-box>
           <div class="flex items-center gap-3 bg-white rounded-lg border border-gray-300 px-4 py-2.5 shadow-lg overflow-hidden transition-all duration-500 ease-in-out w-0 opacity-0 invisible group-data-[search=open]/header:w-[400px] group-data-[search=open]/header:opacity-100 group-data-[search=open]/header:visible">
             {% include icons/search.svg size=18 class="shrink-0 text-[#9CA3AF]" %}
             <input type="text" placeholder="Search chapters..." aria-label="Search chapters" class="outline-none text-gray-600 placeholder:text-gray-400 w-full" data-search-input>
@@ -18,7 +18,7 @@
               {% include icons/x.svg class="size-4 text-gray-600" %}
             </button>
           </div>
-          <div class="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden z-[10000]" data-search-results hidden></div>
+          {% include search-results.html class="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden z-[10000]" list_class="max-h-[400px] overflow-y-auto" empty_class="p-4" %}
           <button type="button" class="p-2 hover:bg-white/10 rounded transition-all text-white group-data-[search=open]/header:hidden" aria-label="Search" data-search-open>
             {% include icons/search.svg %}
           </button>
@@ -95,10 +95,10 @@
   </div>
 
   {%- comment %} Mobile search {% endcomment %}
-  <div class="fixed inset-0 z-[60] md:hidden hidden group-data-[search=open]/header:block">
+  <div class="fixed inset-0 z-[60] hidden max-md:group-data-[search=open]/header:block">
     <div class="absolute inset-0 bg-black/50" aria-hidden="true" data-search-close></div>
     <div class="absolute top-0 left-0 right-0 bg-white p-6 shadow-lg">
-      <div class="flex flex-col gap-0 bg-white rounded-lg border border-gray-300 overflow-hidden">
+      <div class="flex flex-col gap-0 bg-white rounded-lg border border-gray-300 overflow-hidden" data-search-box>
         <div class="flex items-center gap-3 px-4 py-3">
           {% include icons/search.svg size=20 class="text-[#9CA3AF]" %}
           <input type="text" placeholder="Search chapters..." aria-label="Search chapters" class="outline-none text-gray-600 placeholder:text-gray-400 flex-1" data-search-input>
@@ -106,7 +106,7 @@
             {% include icons/x.svg class="size-5 text-gray-600" %}
           </button>
         </div>
-        <div class="max-h-[400px] overflow-y-auto border-t border-gray-200" data-search-results hidden></div>
+        {% include search-results.html class="border-t border-gray-200" list_class="max-h-[400px] overflow-y-auto" empty_class="px-4 py-3" %}
       </div>
     </div>
   </div>

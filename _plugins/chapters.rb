@@ -38,7 +38,7 @@ module Chapters
 
       chapters.each.with_index(1) do |(doc, section, chapter), order|
         # The title in front matter is Markdown. The page's title is its plain text.
-        heading = doc.data.fetch("title")
+        heading = chapter["heading"] = doc.data.fetch("title")
         doc.data.merge!(
           "title" => Chapters.plain_text(heading),
           "heading" => heading,

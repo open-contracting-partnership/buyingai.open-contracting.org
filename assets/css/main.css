@@ -108,11 +108,24 @@
 }
 
 /* A popover below its anchor button. */
+/* Leave room for the arrow, which points up at the anchor. */
 [popover].popover-below {
   inset: auto;
-  margin: 8px 0 0;
+  margin: 13px 0 0;
+  overflow: visible;
   position-area: bottom;
   z-index: 10000;
+}
+
+[popover].popover-below::before {
+  border: 5px solid transparent;
+  border-bottom-color: #3d393d;
+  border-top-width: 0;
+  bottom: calc(100% + 1px);
+  content: "";
+  left: 50%;
+  position: absolute;
+  translate: -50%;
 }
 
 html {
@@ -457,7 +470,7 @@ details[open] > .collapsible-header .collapsible-icon {
   margin: 1.5rem 0;
 }
 
-/* Hide the content until RegionProvider replaces the pre-rendered US terms, or for at most 1s. */
+/* Hide the content until site.js replaces the pre-rendered US terms, or for at most 1s. */
 .region-pending main {
   visibility: hidden;
   animation: region-reveal 0s 1s forwards;
