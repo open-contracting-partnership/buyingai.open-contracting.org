@@ -9,6 +9,6 @@ destination = Path.home() / ".local" / "share" / "fonts"
 destination.mkdir(parents=True, exist_ok=True)
 
 for name in ("GT-Eesti-Text-Regular", "GT-Eesti-Text-Bold"):
-    font = TTFont(Path(__file__).parent.parent / "public" / "fonts" / f"{name}.woff2")
+    font = TTFont(Path(__file__).parent.parent / "fonts" / f"{name}.woff2")
     font.flavor = None
     font.save(destination / f"{name}.otf")
