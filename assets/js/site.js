@@ -166,15 +166,15 @@ function search(value) {
       continue;
     }
     const list = box.querySelector("[data-search-list]");
-    const links = [...list.children];
-    const matches = links
-      .filter((link) => words.every((word) => link.dataset.searchTitle.includes(word)))
+    const items = [...list.children];
+    const matches = items
+      .filter((item) => words.every((word) => item.dataset.searchTitle.includes(word)))
       .sort((a, b) => {
         const [x, y] = [a.dataset.searchTitle, b.dataset.searchTitle];
         return x.indexOf(query) - y.indexOf(query) || x.localeCompare(y);
       });
-    for (const link of links) {
-      link.hidden = !matches.includes(link);
+    for (const item of items) {
+      item.hidden = !matches.includes(item);
     }
     // Put the matches last, in order, so that the last has no bottom border.
     list.append(...matches);

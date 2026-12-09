@@ -2,6 +2,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  pull_request:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,6 +12,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: 4.0.5
+          bundler-cache: true
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -25,17 +30,16 @@ jobs:
           fc-cache -f
       - name: Build
         env:
-          NEXT_PUBLIC_SITE_URL: https://buyingai.open-contracting.org
-          NEXT_TELEMETRY_DISABLED: 1
+          JEKYLL_ENV: production
         run: |
-          pnpm exec tsx scripts/build-content.ts
-          pnpm exec next build --turbopack
+          scripts/build.sh
           pnpm exec tsx scripts/build-pdfs.ts
-      - name: Deploy
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        name: Deploy
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: out
+          publish_dir: _site
           cname: buyingai.open-contracting.org
           force_orphan: true
           user_name: "github-actions[bot]"

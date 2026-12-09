@@ -1,12 +1,14 @@
 {%- comment %} Every chapter, hidden until the search matches its title. {% endcomment %}
 <div class="{{ include.class }}" data-search-results hidden>
-  <div class="{{ include.list_class }}" data-search-list>
+  <ul class="{{ include.list_class }}" data-search-list>
     {%- for section in site.data.sections %}{% for chapter in section.chapters %}
-    <a href="{{ chapter.url }}#content" class="block px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-100 last:border-b-0" data-search-title="{{ chapter.heading | plain_text | downcase }}" hidden>
-      <span class="block text-sm font-medium text-gray-900">{{ chapter.heading | highlight_emphasis }}</span>
-      <span class="block text-xs text-gray-500 mt-1">{{ section.label }} {{ section.title }}</span>
-    </a>
+    <li class="border-b border-gray-100 last:border-b-0" data-search-title="{{ chapter.heading | plain_text | downcase }}" hidden>
+      <a href="{{ chapter.url }}#content" class="block px-4 py-3 hover:bg-gray-50 transition-colors">
+        <span class="block text-sm font-medium text-gray-900">{{ chapter.heading | highlight_emphasis }}</span>
+        <span class="block text-xs text-gray-500 mt-1">{{ section.label }} {{ section.title }}</span>
+      </a>
+    </li>
     {%- endfor %}{% endfor %}
-  </div>
+  </ul>
   <p class="{{ include.empty_class }} text-sm text-gray-500" data-search-empty hidden>No chapters found</p>
 </div>

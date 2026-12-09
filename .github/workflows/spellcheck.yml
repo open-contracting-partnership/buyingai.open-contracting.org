@@ -9,4 +9,4 @@ jobs:
     permissions:
       contents: read
     with:
-      skip: pnpm-lock.yaml
+      skip: Gemfile.lock,pnpm-lock.yaml
