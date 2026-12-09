@@ -12,12 +12,12 @@ and only rows that are expanded by default show their items. When printing, ever
 <div class="p-2 md:p-3 font-bold text-base md:text-lg text-center flex items-center justify-center gap-2" style="background-color: {{ category.color }}">{% include icons/{{ category.icon }}.svg class="w-5 h-5 md:w-6 md:h-6 flex-shrink-0" %}<span class="break-words">{{ category.name | escape }}</span></div>
 <div class="flex flex-col md:flex-row flex-1">
 {%- for subcategory in category.subcategories %}
-<div class="flex-1 p-3 md:p-4{% unless forloop.first %} border-t-2 md:border-t-0 md:border-l-2 border-white{% endunless %}" style="background-color: {{ category.color }}">{% include pathways-text.html text=subcategory.description max=150 class="text-xs leading-relaxed break-words !m-0 !text-black" %}</div>
+<div class="flex-1 p-3 md:p-4{% unless forloop.first %} border-t-2 md:border-t-0 md:border-l-2 border-white{% endunless %}" style="background-color: {{ category.color }}">{% include pathways-text.html text=subcategory.description max=175 class="text-xs leading-relaxed break-words !m-0 !text-black" %}</div>
 {%- endfor %}
 </div>
 {%- else %}
 <div class="p-2 md:p-3 font-bold text-sm md:text-base text-center flex items-center justify-center gap-2" style="background-color: {{ category.color }}">{% include icons/{{ category.icon }}.svg class="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" %}<span class="whitespace-nowrap">{{ category.name | escape }}</span></div>
-<div class="p-3 md:p-4 flex-1" style="background-color: {{ category.color }}">{% include pathways-text.html text=category.description max=150 class="text-xs leading-relaxed break-words !m-0 !text-black" %}</div>
+<div class="p-3 md:p-4 flex-1" style="background-color: {{ category.color }}">{% include pathways-text.html text=category.description max=175 class="text-xs leading-relaxed break-words !m-0 !text-black" %}</div>
 {%- endif %}
 </div></div>
 {%- endfor %}
