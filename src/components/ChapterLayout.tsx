@@ -134,16 +134,16 @@ export function ChapterLayout({ currentSlug, children, structure }: ChapterLayou
           <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={toggleSidebar} aria-hidden="true" />
         )}
 
-        {/* Sidebar - Fixed on mobile, sticky on desktop */}
+        {/* Sidebar - Fixed on mobile, sticky on desktop. Fill the window below the header (py-7 = 28px * 2 + 61px logo = 117px). */}
         <aside
-          className={`bg-white border-r border-gray-200 transition-all duration-300 h-screen z-50 ${
+          className={`bg-white border-r border-gray-200 transition-all duration-300 h-[calc(100dvh-117px)] z-50 ${
             // Render the sidebar as visible until mounted.
             !isMounted || sidebarVisible
               ? "w-[366px] fixed top-[117px] translate-x-0 lg:sticky"
               : "fixed top-[117px] w-full -translate-x-full overflow-hidden lg:sticky lg:w-0 lg:translate-x-0"
           }`}
         >
-          <div className="flex">
+          <div className="flex h-full">
             <div className="shrink p-4 border-r border-[#3D393D]/20">
               {/* Close Button - Top left corner */}
               <button
@@ -155,14 +155,14 @@ export function ChapterLayout({ currentSlug, children, structure }: ChapterLayou
                 <XIcon size={16} />
               </button>
             </div>
-            <div className="flex-1">
+            <div className="flex-1 flex flex-col">
               <div className="p-5">
                 <p className="text-base font-medium text-black">Table of content</p>
               </div>
               <nav
                 ref={navRef}
                 aria-label="Table of contents"
-                className="space-y-0 max-h-[calc(100vh-240px)] overflow-y-auto overscroll-contain"
+                className="space-y-0 flex-1 min-h-0 overflow-y-auto overscroll-contain"
               >
                 {structure.sections.map((section) => {
                   const isActiveSection = section.chapters.some((ch) => ch.slug === currentSlug);
