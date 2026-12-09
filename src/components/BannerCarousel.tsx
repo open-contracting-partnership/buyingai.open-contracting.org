@@ -93,7 +93,7 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
         return (
           <div
             key={section.number}
-            className="h-full transition-all duration-300 overflow-visible relative"
+            className="@container h-full transition-all duration-300 overflow-visible relative"
             style={{
               width: `${baseWidth}px`,
               minWidth: `${baseWidth}px`,
@@ -171,13 +171,13 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
                   )}
                 </div>
               ) : (
-                // Collapsed card
+                // Collapsed card. On desktop, a narrowed section leaves room for an expanded section's overlap on its right, to keep its number visible.
                 <button
                   type="button"
                   aria-expanded={false}
                   aria-label={`Section ${section.number}: ${section.title}`}
                   onClick={(event) => openSection(section.number, event)}
-                  className={`h-full w-full flex items-start justify-center cursor-pointer ${isMobile ? "pt-5 pl-5" : "pt-8 pl-8"}`}
+                  className={`h-full w-full flex items-start justify-center cursor-pointer ${isMobile ? "pt-5 pl-5" : "pt-8 pl-10 pr-5 @[120px]:pl-8 @[120px]:pr-0"}`}
                 >
                   <span className="text-3xl font-bold text-black/50 transition-colors">
                     {formatSectionNumber(section.number)}
