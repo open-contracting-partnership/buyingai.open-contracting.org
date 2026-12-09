@@ -22,7 +22,7 @@ module Tags
   # {% callout ICON [grey] %}MARKDOWN{% endcallout %}, where ICON is an image in icons/, and the background is green
   # unless "grey". A heading at the start is its title.
   class Callout < Liquid::Block
-    PROSE = "prose prose-sm max-w-none prose-headings:font-gteesti-display prose-headings:mb-4 prose-ul:my-2 " \
+    PROSE = "callout prose prose-sm max-w-none prose-headings:mb-4 prose-ul:my-2 " \
             "prose-ul:list-disc prose-ul:pl-5 prose-li:my-1 prose-li:text-gray-700 prose-li:leading-relaxed prose-p:my-2 " \
             "prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#17736B] prose-a:underline ml-16".freeze
 
@@ -90,7 +90,7 @@ module Tags
       if title
         padding = headers ? "!px-4 sm:!px-6 !py-3 sm:!py-5" : "!px-4 sm:!px-8 !py-4 sm:!py-6"
         html << %(<div class="!bg-[#92C36F] #{padding}" style="#{RADIUS}">)
-        html << %(<h3 class="!text-2xl !font-bold !text-black !mb-3 !font-gteesti-display">#{CGI.escapeHTML(title)}</h3>)
+        html << %(<h3 class="!text-2xl !font-bold !text-black !mb-3 table-title">#{CGI.escapeHTML(title)}</h3>)
         html << Tags.style(Tags.markdown(context, data["description"]), DESCRIPTION) if data["description"]
         html << "</div>"
       end

@@ -496,6 +496,20 @@ details[open] > .collapsible-header .collapsible-icon {
   scroll-margin-top: var(--scroll-offset);
 }
 
+/* Headings in callouts, tables and the procurement pathways chart use the body font, except in print. */
+@media screen {
+  .callout :is(h1, h2, h3, h4, h5, h6),
+  h3.table-title,
+  [data-pathways] h2 {
+    font-family: inherit;
+  }
+}
+
+/* Tailwind's preflight gives buttons the default cursor. */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 /* Images in Markdown, centered and no wider than the text. */
 .prose img {
   display: block;
