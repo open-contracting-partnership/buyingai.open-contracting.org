@@ -88,12 +88,15 @@ what: Description of AI use cases… # optional, also the page's description
 ---
 ```
 
+In YAML, write emphasis with underscores (`_text_` and `__text__`): a value that starts with `*` needs quotes. So does a value that contains a colon followed by a space.
+
 Its body is Markdown ([kramdown](https://kramdown.gettalong.org/syntax.html)), with these tags:
 
 - A callout box. The icon is a file in `icons/`. Add `grey` for a grey background.
 
   ```liquid
   {% callout lightbulb grey %}
+
   ### Title
 
   Markdown
@@ -108,21 +111,23 @@ Its body is Markdown ([kramdown](https://kramdown.gettalong.org/syntax.html)), w
   {% endcollapsible %}
   ```
 
-- A table, whose body is YAML. `title`, `description` and `headers` are optional. Each cell is Markdown, so a cell can hold paragraphs and lists.
+- A table, whose body is YAML in a fenced code block. `title`, `description` and `headers` are optional. Each cell is Markdown, so a cell can hold paragraphs and lists.
 
-  ```liquid
+  ````liquid
   {% table %}
+  ```yaml
   title: 'Contract management: Key questions'
   headers:
   - Team
   - Questions
   rows:
-  - - '**Procurement**'
+  - - __Procurement__
     - |-
       - Is the vendor meeting our milestones?
       - Are we paying the vendor in a timely manner?
-  {% endtable %}
   ```
+  {% endtable %}
+  ````
 
 - The procurement pathways chart, from `_data/procurement_pathways.json`:
 
@@ -132,7 +137,7 @@ Its body is Markdown ([kramdown](https://kramdown.gettalong.org/syntax.html)), w
 
 To set a heading's ID, end it with `{#id}`.
 
-When copying Markdown from Google Docs, check line breaks, image links and headings, and convert boxes, collapsible sections and tables to these tags.
+When copying Markdown from Google Docs, check line breaks, image links and headings, and convert boxes, collapsible sections and tables to these tags. Then, check the Markdown with `pre-commit run --all-files`, which reports issues like trailing spaces (which make line breaks). `uvx --from pymarkdownlnt pymarkdown fix _chapters/*.md` fixes some.
 
 In the Global region, the website replaces the US terms in `_data/terms.json`. `node --test` checks that each term occurs in the chapters.
 

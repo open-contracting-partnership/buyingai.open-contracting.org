@@ -6,40 +6,37 @@ what: 'How Australia, the United States, Chile and Italy bought AI: what worked,
 
 ![][image1]
 
-## Supporting AI-readiness in Australia 
+## Supporting AI-readiness in Australia
 
-**Who:** Australian Government’s Digital Transformation Agency (DTA)   
-   
+**Who:** Australian Government’s Digital Transformation Agency (DTA)
+
 **What they did:** Develop policies and tools to support effective and safe use of AI technology, including:
 
-* [Policy for the responsible use of AI in government](https://www.digital.gov.au/policy/ai/policy)  
-* [Technical standard for government’s use of artificial intelligence](https://www.digital.gov.au/policy/ai/AI-technical-standard)  
+* [Policy for the responsible use of AI in government](https://www.digital.gov.au/policy/ai/policy)
+* [Technical standard for government’s use of artificial intelligence](https://www.digital.gov.au/policy/ai/AI-technical-standard)
 * [AI model clauses](https://www.buyict.gov.au/sp?id=resources_and_policies&kb=KB0010685#ai-clauses)
 
-   
-**What worked well:** The DTA meets staff where they are by directly embedding their guidance on good procurement practices for AI technology in go-to resources like their Digital Marketplace, 2 panel agreement, and the BuyICT request for quote procurement workflow. Although the DTA also promotes its materials in other ways, such as through blog posts, they’ve seen that the tactic of integrating the guidance in something that agencies use on a regular basis to be a successful way to support adoption. 
+**What worked well:** The DTA meets staff where they are by directly embedding their guidance on good procurement practices for AI technology in go-to resources like their Digital Marketplace, 2 panel agreement, and the BuyICT request for quote procurement workflow. Although the DTA also promotes its materials in other ways, such as through blog posts, they’ve seen that the tactic of integrating the guidance in something that agencies use on a regular basis to be a successful way to support adoption.
 
-DTA also keeps their policy documents live, so that they are able to update them on a regular basis and stay current with the latest policy and technology developments.   
-   
-**What was harder:** DTA encourages bringing in procurement and technical teams as early as possible in the procurement process. However, sometimes DTA sees situations where agencies are still bringing in these stakeholders too late in a rush to get to market, resulting in protracted contract negotiations that could have been avoided with better up-front cross-departmental engagement. 
+DTA also keeps their policy documents live, so that they are able to update them on a regular basis and stay current with the latest policy and technology developments.
 
-**Lesson learned:** Applying AI technology in low-risk internal use cases can deliver valuable ROI, while generating useful learning and experience with AI technology.  
+**What was harder:** DTA encourages bringing in procurement and technical teams as early as possible in the procurement process. However, sometimes DTA sees situations where agencies are still bringing in these stakeholders too late in a rush to get to market, resulting in protracted contract negotiations that could have been avoided with better up-front cross-departmental engagement.
 
- 
+**Lesson learned:** Applying AI technology in low-risk internal use cases can deliver valuable ROI, while generating useful learning and experience with AI technology.
 
 ![][image1]
 
 ## Outcome-driven contracting success in the United States
 
-**Who:** Centers for Medicare and Medicaid Services (CMS) 
+**Who:** Centers for Medicare and Medicaid Services (CMS)
 
 **What they bought:** What they bought: AI/ML services to streamline operations, as well as some maintenance of existing legacy tools, from Skyward IT Solutions, LLC; the resulting tools include a chatbot for the CMS' Office of Information Technology team that has reduced the time it takes to draft tickets with a user story from 15-20 minutes down to one minute, as well as a procurement tool for the Office of Acquisition and Grants Management that enables faster labor category analysis, which is now saving the CMS $3 million a month.
 
-**Procurement procedure:** Challenge-based procurement through an open and competitive process 
+**Procurement procedure:** Challenge-based procurement through an open and competitive process
 
 **What worked well:** The high-level, open-ended, outcome-driven contract focused on problems rather than dictating solutions. Given the rapid pace of AI development, there are now AI capabilities that were not available when the RFP was drafted or the contract was signed. The flexible contract has allowed the vendor to deliver the most cutting-edge solutions possible to CMS.
 
-**What was harder:** Institutions are still learning about AI, how it works, and what is required to get the most from this technology, and sometimes building this awareness falls on the vendor. For example, there is still a lack of understanding of the value of a specialized versus generic AI solutions. Generic models can be useful, but are not a one-size fits all solution. Narrow government use cases can require highly specific knowledge management, and be a better fit for specialized solutions. 
+**What was harder:** Institutions are still learning about AI, how it works, and what is required to get the most from this technology, and sometimes building this awareness falls on the vendor. For example, there is still a lack of understanding of the value of a specialized versus generic AI solutions. Generic models can be useful, but are not a one-size fits all solution. Narrow government use cases can require highly specific knowledge management, and be a better fit for specialized solutions.
 
 **Lesson learned:** For a contracting approach like this to be successful, the government must be willing to trust their vendor partner.
 
@@ -47,17 +44,17 @@ DTA also keeps their policy documents live, so that they are able to update them
 
 ## Ethical and effective procurement of AI for medical claims in Chile
 
-**Who:** Chile’s Ministry of Labor - Department of Social Security Superintendence (SUSESO) 
+**Who:** Chile’s Ministry of Labor - Department of Social Security Superintendence (SUSESO)
 
 **What they bought:** Pilot technology to speed up claims resolutions, including a medical claims machine learning model and mental health claims machine learning model audit.
 
-**Procurement procedure:** Open and competitive processes  
+**Procurement procedure:** Open and competitive processes
 
-**What worked well:** ChileCompra, the national procurement agency, worked with the University of Adolfo Ibáñez’s School of Government’s Ethical Algorithms Project to develop [standard templates for vendor bids](https://www.open-contracting.org/2025/09/09/best-practices-in-procuring-ai-lessons-from-chile/) on data science and AI projects. 
+**What worked well:** ChileCompra, the national procurement agency, worked with the University of Adolfo Ibáñez’s School of Government’s Ethical Algorithms Project to develop [standard templates for vendor bids](https://www.open-contracting.org/2025/09/09/best-practices-in-procuring-ai-lessons-from-chile/) on data science and AI projects.
 
-[SUSESO used these then-mandatory templates](https://worldprivacyforum.org/posts/ai-governance-on-the-ground-chiles-social-security-and-medical-insurance-agency-grapples-with-balancing-new-responsible-ai-criteria-and-vendor-cost/) for its procurement processes. SUSESO leadership feels that the templates helped push vendors to provide impact assessments and documentation around responsible AI requirements, as well as build internal awareness around what criteria to consider when buying AI, especially around bias, transparency, and data protection.  
+[SUSESO used these then-mandatory templates](https://worldprivacyforum.org/posts/ai-governance-on-the-ground-chiles-social-security-and-medical-insurance-agency-grapples-with-balancing-new-responsible-ai-criteria-and-vendor-cost/) for its procurement processes. SUSESO leadership feels that the templates helped push vendors to provide impact assessments and documentation around responsible AI requirements, as well as build internal awareness around what criteria to consider when buying AI, especially around bias, transparency, and data protection.
 
-**What was harder:** At the time, use of the templates was mandatory, and felt overly rigid to SUSESO, especially the balance towards price and competition over criteria around vendor capacity and experience around important issues like data protection and model bias, transparency and explainability. [These templates have been updated](https://www.open-contracting.org/2025/09/09/best-practices-in-procuring-ai-lessons-from-chile/) based on SUSESO’s and others’ experience, and new legislation, and are now optional. 
+**What was harder:** At the time, use of the templates was mandatory, and felt overly rigid to SUSESO, especially the balance towards price and competition over criteria around vendor capacity and experience around important issues like data protection and model bias, transparency and explainability. [These templates have been updated](https://www.open-contracting.org/2025/09/09/best-practices-in-procuring-ai-lessons-from-chile/) based on SUSESO’s and others’ experience, and new legislation, and are now optional.
 
 **Lesson learned:** AI procurement templates cannot solve for organizational AI-readiness. For example, Chile’s templates do not address how AI should be used in collaboration with human decision-making, and what acceptable risk looks like when it comes to leveraging AI for making decisions that matter for people’s lives.
 

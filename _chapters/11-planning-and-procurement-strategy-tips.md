@@ -1,14 +1,14 @@
 ---
-title: '*Planning* and procurement strategy tips'
+title: _Planning_ and procurement strategy tips
 who: Procurement teams
 what: How to develop a procurement strategy, who to consult, and what to include
 ---
 
-Two types of planning are required for successfully adopting and purchasing an AI solution: **project planning**, to figure out the broad technology strategy, which is usually led by the agency/department project team or sometimes IT, and **procurement planning**, to determine which products/services/licenses have to be purchased as part of this project, which is led by procurement. 
+Two types of planning are required for successfully adopting and purchasing an AI solution: **project planning**, to figure out the broad technology strategy, which is usually led by the agency/department project team or sometimes IT, and **procurement planning**, to determine which products/services/licenses have to be purchased as part of this project, which is led by procurement.
 
 This section mainly focuses on procurement planning. However, at the end of this section, we also include important considerations for other involved teams during the planning of the broader project.
 
-One valuable tool for procurement planning is a procurement strategy. A procurement strategy is a public-facing plan that explains how your state or local government will buy and deliver a specific technology to achieve measurable outcomes for residents and/or staff. 
+One valuable tool for procurement planning is a procurement strategy. A procurement strategy is a public-facing plan that explains how your state or local government will buy and deliver a specific technology to achieve measurable outcomes for residents and/or staff.
 
 A procurement strategy should articulate the problem you are trying to address in the context of your organization’s wider strategic objectives and priorities, and the outcomes you are seeking to achieve in plain language. This analysis should include a clear assessment of market solutions versus custom development, explain your chosen delivery approach, your sourcing model (including solicitation and contracts types, terms, timelines) and commercial terms up front. This helps set shared expectations for public agencies, vendors, oversight bodies, and the public, and is particularly important when procuring mission-critical technology.
 
@@ -26,95 +26,101 @@ Explain why the underlying platform capabilities are strong, but standard config
 Articulate why neither off-the-shelf products nor platform customization are enough to meet your needs. This typically involves unique regulatory requirements, new or unique use cases, or complex integration needs that exceed what existing platforms typically can do. Consider whether these requirements justify the additional development time, cost, and ongoing maintenance responsibilities.
 {% endcollapsible %}
 
-## Who and how to engage 
+## Who and how to engage
 
 ![who and how to engage](/images/11-tablestakeholders.png)
 
-Whom you gather input from as you develop and refine your strategy is as important as the content itself. Key stakeholders include: 
+Whom you gather input from as you develop and refine your strategy is as important as the content itself. Key stakeholders include:
 
-* **Your internal experts**: You should speak to the agency or department buying the technology, and your technical, finance, and legal experts. Gathering this feedback early will help generate alignment around what you are buying, how you will buy and pay for it, and what to consider during contract implementation with your vendors.  
-* **Your organization’s employees**: Seek to [empower public servants’ voices](https://connectedbydata.org/resources/worker-voice-procurement-guidance-wales) throughout the procurement process by engaging with public sector commissioners and trade union representatives.   
-* **Suppliers:** Strong, proactive supplier engagement is especially important for AI. AI technology and vendor capacity are changing very fast, so understanding what the market is capable of, now and in the near future, is important for many aspects of your procurement strategy. Potential engagement methods range from attending conferences or vendor fairs, to issuing RFIs and conducting one-to-many and one-to-one supplier sessions, to challenge-based procurements.   
-* **The public:** By engaging the public during the design of your procurement strategy, you can promote organizational transparency and accountability, and build trust with your residents. Public participation is especially important for any AI technology that the public might interact with directly as an end user, or used to influence public sector service delivery. 
+* **Your internal experts**: You should speak to the agency or department buying the technology, and your technical, finance, and legal experts. Gathering this feedback early will help generate alignment around what you are buying, how you will buy and pay for it, and what to consider during contract implementation with your vendors.
+* **Your organization’s employees**: Seek to [empower public servants’ voices](https://connectedbydata.org/resources/worker-voice-procurement-guidance-wales) throughout the procurement process by engaging with public sector commissioners and trade union representatives.
+* **Suppliers:** Strong, proactive supplier engagement is especially important for AI. AI technology and vendor capacity are changing very fast, so understanding what the market is capable of, now and in the near future, is important for many aspects of your procurement strategy. Potential engagement methods range from attending conferences or vendor fairs, to issuing RFIs and conducting one-to-many and one-to-one supplier sessions, to challenge-based procurements.
+* **The public:** By engaging the public during the design of your procurement strategy, you can promote organizational transparency and accountability, and build trust with your residents. Public participation is especially important for any AI technology that the public might interact with directly as an end user, or used to influence public sector service delivery.
 
 In addition to your key stakeholders, you may also consider gathering input from organizations that work on AI- and procurement-related topics for the public sector, such as professional associations, nonprofits, or academia.
 
-How you engage your stakeholders matters, too. By taking [a collaborative and participatory](https://cyd.cymru/the-cyd-procurement-reform-sandbox-using-foresight-approaches-to-help-deal-with-uncertainty-and-change/) approach, you can develop a strong shared understanding of the problem you are trying to solve, your objectives, and outcomes. 
+How you engage your stakeholders matters, too. By taking [a collaborative and participatory](https://cyd.cymru/the-cyd-procurement-reform-sandbox-using-foresight-approaches-to-help-deal-with-uncertainty-and-change/) approach, you can develop a strong shared understanding of the problem you are trying to solve, your objectives, and outcomes.
 
 ## Thinking through your budget
 
-Identify your funding sources, and which team within your organization will own the product budget. Depending upon the scope of your purchase, you may have multiple teams responsible for different budget lines. 
+Identify your funding sources, and which team within your organization will own the product budget. Depending upon the scope of your purchase, you may have multiple teams responsible for different budget lines.
 
 It’s important to recognize that AI solutions typically use different pricing models than traditional software, which have implications for your costs. Think carefully with your IT/data teams around what realistic costs look like, both upfront and for appropriate maintenance.
 
-**Common AI pricing models include:** 
+**Common AI pricing models include:**
 
-* **Usage-based pricing**: Many AI services charge per API call, document processed, or query made  
-* **Subscription models:** Monthly/annual fees often based on number of users or processing volume  
-* **Hybrid approaches:** Combination of base fees plus usage charges  
+* **Usage-based pricing**: Many AI services charge per API call, document processed, or query made
+* **Subscription models:** Monthly/annual fees often based on number of users or processing volume
+* **Hybrid approaches:** Combination of base fees plus usage charges
 * **Custom enterprise pricing**: For large implementations or specialized requirements
 
 **Key considerations for procurement around pricing include:**
 
-* Costs can scale rapidly with usage, making it especially important to understand volume projections.  
-* Training or customizing models may involve significant upfront costs.  
-* Data preparation, integration, and ongoing human oversight all have cost implications.  
-* Consider pilot pricing vs. full-scale implementation costs when budgeting. 
+* Costs can scale rapidly with usage, making it especially important to understand volume projections.
+* Training or customizing models may involve significant upfront costs.
+* Data preparation, integration, and ongoing human oversight all have cost implications.
+* Consider pilot pricing vs. full-scale implementation costs when budgeting.
 
 {% table %}
+
+```yaml
 title: Procurement strategy template
 rows:
-- - '**Problem**'
+- - __Problem__
   - The problem you are trying to solve, and how solving this would support the wider organizational strategic objectives and priorities
-- - '**Objectives**'
+- - __Objectives__
   - The ultimate outcomes you are trying to achieve through your AI purchase
-- - '**Delivery approach**'
+- - __Delivery approach__
   - The delivery approach (i.e. modular, agile etc.)
-- - '**Sourcing approach**'
+- - __Sourcing approach__
   - The design of the contract process (i.e. solicitation and contracts types, terms, timelines)
-- - '**Budget**'
+- - __Budget__
   - Your budget for the project, both for upfront costs and ongoing maintenance, as well as your funding source
-- - '**Commercial terms**'
+- - __Commercial terms__
   - Relevant legal considerations that will inform contract terms
-- - '**Governance and accountability**'
+- - __Governance and accountability__
   - Your organization’s approach to AI governance and accountability, including preferences for data management, data sharing, and data security.
-- - '**Market research**'
+- - __Market research__
   - Your approach to market research to understand market capability
-- - '**Supplier engagement and communications plan**'
+- - __Supplier engagement and communications plan__
   - How you will let the market know early what is coming and encourage participation
-- - '**Evaluation goals and priorities**'
+- - __Evaluation goals and priorities__
   - The most important factors in evaluating solutions, for example price is more important than capability, or must be delivered by a certain date
-- - '**Risk management**'
+- - __Risk management__
   - Identifying implementation risks and your mitigation approach.
-- - '**Monitoring and optimization**'
+- - __Monitoring and optimization__
   - The KPIs for performance and contract delivery
-- - '**Public transparency and accountability**'
+- - __Public transparency and accountability__
   - Your approach to communicating with the public around your planned use of AI and the procurement method
+```
+
 {% endtable %}
 
 {% table %}
+
+```yaml
 title: 'Building your procurement strategy: Key questions'
 description: |-
-  **Procurement objective**
+  __Procurement objective__
 
   - Develop a procurement strategy that fits the overall organizational strategy and the needs of the specific procurement.
 
-  **Organizational objective**
+  __Organizational objective__
 
   - Identify your needs for your specific procurement
 headers:
 - Team
 - Questions
 rows:
-- - '**Procurement**'
+- - __Procurement__
   - |-
-    **General**
+    __General__
 
     - Are we engaging the right internal and external stakeholders in our strategy development process?
     - Is our budget realistic, given ongoing maintenance needs?
-- - '**Agency or department buyer**'
+- - __Agency or department buyer__
   - |-
-    **Model and system architecture**
+    __Model and system architecture__
 
     - What is the problem we are trying to solve?
     - What are our needs and use cases?
@@ -122,12 +128,12 @@ rows:
     - What are the expected outcomes of the solution we want to acquire?
     - How might we safely test our assumptions, approach, and AI tool options before launching the formal procurement process?
 
-    **Operational considerations**
+    __Operational considerations__
 
     - Which role or team will be accountable for managing risk and compliance? Do we have the internal capacity for this oversight?
-- - '**IT/Data analytics**'
+- - __IT/Data analytics__
   - |-
-    **Model and system architecture**
+    __Model and system architecture__
 
     - Is AI the right tool to meet our needs? What deterministic and rule-based solutions might deliver comparable results to generative AI for our use case?
     - If we pursue AI, what type of model best suits our specific use case (e.g., general-purpose vs. specialized models)?
@@ -135,4 +141,6 @@ rows:
     - What is our internal capacity to maintain the tool?
     - Where will the tool be hosted? Will we need to acquire additional processing or storage capacity?
     - What are environmental considerations?
+```
+
 {% endtable %}

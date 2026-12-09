@@ -63,7 +63,8 @@ module Tags
 
   # {% table %}YAML{% endtable %} renders a table, where YAML has "rows" (a list of rows, each a list of cells in
   # Markdown) and optionally a "title" (text), a "description" (Markdown, under the title) and "headers" (a list of
-  # text). With headers, every cell has borders. Without, only rows and columns are divided.
+  # text). With headers, every cell has borders. Without, only rows and columns are divided. The YAML is in a fenced
+  # code block, so that Markdown linters skip it.
   class Table < Liquid::Block
     FRAME = "!my-6 sm:!my-8 !overflow-x-auto -mx-4 sm:mx-0 !border !border-gray-300".freeze
     RADIUS = "border-radius: 8px 36px 0 0".freeze
@@ -84,7 +85,7 @@ module Tags
     BORDER = "!border-[#6CBA8C]".freeze
 
     def render(context)
-      data = SafeYAML.load(super)
+      data = SafeYAML.load(super.strip.delete_prefix("```yaml").delete_suffix("```"))
       headers, rows, title = data["headers"], data.fetch("rows"), data["title"]
       html = +""
       if title

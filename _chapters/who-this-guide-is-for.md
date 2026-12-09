@@ -1,5 +1,5 @@
 ---
-title: '*Who* this guide is for'
+title: _Who_ this guide is for
 ---
 
 This guide was created for public sector **procurement officers**, who are accompanying the purchasing process and want to understand AI technology, how procuring AI is different, and what to pay attention to during the procurement process.

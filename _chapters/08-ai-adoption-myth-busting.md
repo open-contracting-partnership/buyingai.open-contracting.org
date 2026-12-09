@@ -1,12 +1,12 @@
 ---
-title: AI adoption *myth-busting*
+title: AI adoption _myth-busting_
 who: Procurement, project, and leadership teams
 what: Myths around planning, technical capacity, integration, and governance, and the reality
 ---
 
 As procurement officials play an increasingly critical role in their organizations' AI adoption journeys, it's important to separate fact from fiction. While AI offers transformative potential, successful procurement requires a clear understanding of technical realities, vendor capabilities, and implementation challenges.
 
-This section addresses common misconceptions about AI procurement and adoption. We break down popular myths, explain the reality, and highlight key considerations when evaluating vendors. Understanding these nuances will help procurement officials make more informed decisions and set realistic expectations. 
+This section addresses common misconceptions about AI procurement and adoption. We break down popular myths, explain the reality, and highlight key considerations when evaluating vendors. Understanding these nuances will help procurement officials make more informed decisions and set realistic expectations.
 
 ### *Planning myths*
 
@@ -33,10 +33,10 @@ This section addresses common misconceptions about AI procurement and adoption. 
 {% endcollapsible %}
 
 {% collapsible Myth: "Complete transparency of AI systems is always possible and necessary." %}
-**Reality: While transparency is important, its meaning and implementation can vary.** Transparency in AI can encompass different technological and operational aspects, such as: 
+**Reality: While transparency is important, its meaning and implementation can vary.** Transparency in AI can encompass different technological and operational aspects, such as:
 
-* Model architecture and training data  
-* AI system capabilities and limitations  
+* Model architecture and training data
+* AI system capabilities and limitations
 * Clarity for users when they are interacting with AI-enabled systems
 
 When considering vendors, look for clear documentation on model purpose, inputs, known limitations, and responsible use cases tailored to public sector needs, commitment to user transparency, such as clear labeling of AI-generated content or interactions, regular updates on model changes and improvements and willingness to discuss the balance between proprietary technology and transparency needs. Remember: Full technical transparency of large models isn't always feasible or meaningful to non-technical users. Focus on transparency that enhances trust, supports responsible use, and aligns with your organization's needs and values, and which will allow your organization to discharge applicable duties – for example, to provide reasons for decisions.
@@ -50,7 +50,7 @@ When considering vendors, look for clear documentation on model purpose, inputs,
 **Reality: AI systems can perpetuate or amplify existing biases if not carefully designed and monitored.** They require robust testing and ongoing oversight, especially for agentic AI making consequential decisions.
 {% endcollapsible %}
 
-### *Integration myths* 
+### *Integration myths*
 
 {% collapsible Myth: “AI systems from different vendors can easily work together.” %}
 **Reality: Integration complexity can vary significantly.** While some AI systems, particularly within the same vendor ecosystem, can integrate smoothly, cross-vendor integration often requires additional effort. Different GenAI systems often speak different languages – from varying API structures and data formats to different security protocols and performance standards. Making systems work together requires significant integration effort, standardization, and often custom middleware solutions. During vendor evaluation, look for vendors that support open standards, APIs, and modular architectures that allow AI solutions to integrate into existing IT environments and minimize rework when switching providers, clear data processing and storage policies and transparent terms regarding ownership of customizations and prompts. Integration challenges can also vary by AI type. While GenAI might need API alignment, agentic AI requires additional considerations around decision-making protocols, audit trails, and responsibility frameworks.
@@ -61,11 +61,11 @@ When considering vendors, look for clear documentation on model purpose, inputs,
 {% endcollapsible %}
 
 {% collapsible Myth: “Once I start with one provider, I'm stuck forever.” %}
-**Reality: Lock-in is not binary. It's about the cost and effort to switch.** Look for vendors that have data available for export, such as prompts, or effort you put in initially to customize/calibrate, as well as open-source model formats, containerization options   
+**Reality: Lock-in is not binary. It's about the cost and effort to switch.** Look for vendors that have data available for export, such as prompts, or effort you put in initially to customize/calibrate, as well as open-source model formats, containerization options
 (e.g., Docker, Kubernetes), and hybrid/multicloud support to enable transitions when needed.
 {% endcollapsible %}
 
-### *Governance myths* 
+### *Governance myths*
 
 {% collapsible Myth: "AI implementation must be risk-free." %}
 **Reality: The goal is not zero risk – it's understood, mitigated, and monitored risk.** During vendor evaluation, look for support for responsible AI frameworks, sandboxing environments, and robust logging to help assess and manage risks realistically.

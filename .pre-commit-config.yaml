@@ -5,3 +5,8 @@ repos:
     rev: v2.6.5
     hooks:
       - id: biome-check
+  - repo: https://github.com/jackdewinter/pymarkdown
+    rev: v0.9.40
+    hooks:
+      - id: pymarkdown
+        files: ^(_chapters/.*\.md|README\.md)$

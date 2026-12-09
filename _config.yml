@@ -18,6 +18,8 @@ exclude:
   - test
   - tsconfig*
   - package.json
+  - pyproject.toml
+  - uv.lock
   - README.md
   - LICENSE.md
 # Files that scripts/build.sh writes to _site after Jekyll: the stylesheet and the PDFs.
@@ -36,9 +38,8 @@ defaults:
       type: chapters
     values:
       layout: chapter
-# Output text as written: no curly quotes, typographic symbols or line breaks at newlines.
+# Output text as written: no curly quotes or typographic symbols.
 kramdown:
-  hard_wrap: false
   smart_quotes: apos,apos,quot,quot
   typographic_symbols:
     hellip: "..."
