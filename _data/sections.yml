@@ -1,5 +1,5 @@
 # The guide's sections and chapters, in reading order. A chapter's slug is its file's name in _chapters/, and its title
-# here is its label in the navigation. Its page's title is its file's first heading.
+# here is its label in the navigation. Its page's title is the "title" in its front matter.
 - title: Introduction
   color: "#D6E100"
   chapters:
