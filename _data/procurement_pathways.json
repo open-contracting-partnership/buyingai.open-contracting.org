@@ -5,7 +5,9 @@
       "id": "off-the-shelf",
       "name": "Off the shelf",
       "color": "#D4E157",
-      "description": "**Commercially available solutions** (Content creation, basic analytics, email assistance, & basic chatbot interactions)"
+      "description": "**Commercially available solutions** (Content creation, basic analytics, email assistance, & basic chatbot interactions)",
+      "icon": "shopping-cart",
+      "item_color": "#FEFCE8"
     },
     {
       "id": "customize",
@@ -22,7 +24,9 @@
           "name": "Cloud-based AI platforms",
           "description": "**Cloud-based AI platforms for enterprise digital transformation** (Collaboration, knowledge management, analytics)"
         }
-      ]
+      ],
+      "icon": "wrench",
+      "item_color": "#F0FDF4"
     },
     {
       "id": "build",
@@ -39,7 +43,9 @@
           "name": "Pilot AI solutions",
           "description": "**Pilot AI solutions for emergent/experimental use cases** (For smart infrastructure or predictive maintenance or public engagement platforms)"
         }
-      ]
+      ],
+      "icon": "building-2",
+      "item_color": "#ECFEFF"
     }
   ],
   "rows": [
@@ -74,10 +80,11 @@
         {
           "category_id": "build",
           "subcategory_id": "pilot-ai",
-          "icon": "flask",
+          "icon": "flask-conical",
           "content": "Pre-trained models with custom fine-tuning capabilities"
         }
-      ]
+      ],
+      "icon": "sparkles"
     },
     {
       "id": "customization-level",
@@ -108,7 +115,8 @@
           "subcategory_id": "pilot-ai",
           "content": "Moderately customized/fine-tuned"
         }
-      ]
+      ],
+      "icon": "settings"
     },
     {
       "id": "purchase-type",
@@ -139,7 +147,8 @@
           "subcategory_id": "pilot-ai",
           "content": "Labor-intensive services + platform access; built for a very particular purpose which doesn't exist in existing models"
         }
-      ]
+      ],
+      "icon": "file-text"
     },
     {
       "id": "commercial-model",
@@ -170,7 +179,8 @@
           "subcategory_id": "pilot-ai",
           "content": "Time & materials, pilot funding, pay-as-you-go platform"
         }
-      ]
+      ],
+      "icon": "dollar-sign"
     },
     {
       "id": "commercial-risks",
@@ -201,7 +211,8 @@
           "subcategory_id": "pilot-ai",
           "content": "Pilot overruns, scaling difficulties"
         }
-      ]
+      ],
+      "icon": "alert-triangle"
     },
     {
       "id": "procurement-methods",
@@ -232,7 +243,8 @@
           "subcategory_id": "pilot-ai",
           "content": "Innovation procurement: Challenges, pilot funding"
         }
-      ]
+      ],
+      "icon": "clipboard-list"
     }
   ]
 }

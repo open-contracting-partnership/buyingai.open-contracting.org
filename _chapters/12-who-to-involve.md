@@ -1,12 +1,8 @@
 ---
+title: '*Who to involve*'
+who: Procurement teams
+what: Key stakeholders in the AI procurement process
 ---
-
-# *Who to involve*
-
-```
-- Who: Procurement teams
-- What: Key stakeholders in the AI procurement process 
-```
 
 Procuring complex technology like AI may require coordination and input across a range of stakeholders. Off-the-shelf technology can require less engagement, depending upon the use case. But for customized or built AI, or higher-risk use cases for off-the-shelf technology, it’s important for stakeholders to be involved as soon as you can, and often throughout the deployment process. Bringing together people with diverse backgrounds, perspectives, skills, and experiences can help your organization reflect on the overall impact and how to make the most from AI, while also considering requirements for security, privacy, explainability, audibility, and legal compliance.
 
@@ -23,14 +19,8 @@ Precisely whom you will involve will be different depending on your specific con
 
 Two other critical roles are the **advocate or** **representative of the end users, and the public**. Although they are different types of stakeholders, it’s still important to consult them and gather their feedback along the way. Public participation is especially important if the AI will have a direct impact on service delivery for residents. 
 
-```
----
-icon: pin
-background: green
----
-
+{% callout pin %}
 ### Public participation resources
 
-- For tips on public participation, check out [“Meaningful Stakeholder Engagement in Public Procurement for Artificial Intelligence: A Mission-Oriented Playbook](https://drive.google.com/file/d/1IRJv08KAVJZcQip7Ves1iY2vJFNr5b_5/view),” by Public AI 
-```
-
+- For tips on public participation, check out [“Meaningful Stakeholder Engagement in Public Procurement for Artificial Intelligence: A Mission-Oriented Playbook](https://drive.google.com/file/d/1IRJv08KAVJZcQip7Ves1iY2vJFNr5b_5/view),” by Public AI
+{% endcallout %}

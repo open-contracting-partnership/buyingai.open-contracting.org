@@ -1,12 +1,8 @@
 ---
+title: Tips for *evaluating AI proposals*
+who: Procurement teams
+what: Best practices for evaluation
 ---
-
-# Tips for *evaluating AI proposals*
-
-```
-- Who: Procurement teams
-- What: Best practices for evaluation 
-```
 
 Your evaluation methods will vary depending on what and how you are buying. As you evaluate proposals, keep your end user and/or beneficiary in mind based on your organization’s user research. Make sure that your evaluation criteria and selection process speak to their needs. Here are some tips to consider. 
 
@@ -43,22 +39,78 @@ Your evaluation methods will vary depending on what and how you are buying. As y
 
 ## Best practices by contract method
 
-| Method | Best practices |
-| :---- | :---- |
-| **Open solicitation** | **Evaluate AI-specific technical criteria** \- Suitability of the type of model for your use case (general-purpose vs. domain-specific) \- Model accuracy, reliability, and robustness, including known failure modes \- Scalability, latency, and availability under expected workloads \- Security features aligned with your jurisdiction’s regulations (e.g., GDPR, HIPAA, \- FedRAMP) \- Data residency, sovereignty, and cloud region options to meet compliance needs **Understand technology and vendor transparency** \- Clarity on training data provenance and governance \- Vendor openness about model development, fine-tuning methods, and update \- cadence \- Infrastructure dependencies and integration capabilities with your existing IT ecosystem \- Support for open standards and interoperability to avoid lock-in (e.g., standard APIs, model interchange formats) **Review vendor and solution track record** \- Demonstrated enterprise or public sector deployments \- References relevant to your region and sector \- Certifications and compliance attestations applicable to your regulatory environment \- Support for hybrid and multi-cloud strategies or on-premises deployments **Pricing and commercial terms** \- Transparent usage-based or subscription pricing models \- Availability of cost management and optimization tools \- Clear delineation of charges for pilot vs. production environments \- Contract flexibility for scaling usage or changing terms as needed **Security, privacy, and compliance** \- Strong data protection measures, including encryption at rest and in transit \- Capabilities to comply with data protection regulations (e.g., GDPR for EU, CCPA for US) \- Auditability and logging features for traceability \- Support for sovereign cloud or localized data centers where required **Responsible AI and ethical considerations** \- Alignment with your organization’s AI ethics framework and regulatory requirements \- Bias detection and mitigation strategies embedded in the solution \- Explainability features for AI outputs, especially where decisions impact citizens \- Human oversight mechanisms and escalation procedures |
-| **Innovation procurement** | **Include all above points, plus:** \- Access to sandbox or trial environments for iterative testing \- Flexible contracting to support phased delivery and learning cycles \- Clear frameworks for intellectual property rights and data ownership \- Opportunities for co-development or joint innovation with providers \- Availability of professional services and ecosystem partnerships |
-| **Framework agreement (multiple awards) or under-threshold purchase** | **Focus on essential due diligence:** \- Standardized compliance and security documentation \- Service Level Agreements (SLAs) with clear uptime and support commitments \- Transparent cost structures and usage monitoring |
+{% table %}
+headers:
+- Method
+- Best practices
+rows:
+- - '**Open solicitation**'
+  - |-
+    **Evaluate AI-specific technical criteria**
+
+    - Suitability of the type of model for your use case (general-purpose vs. domain-specific)
+    - Model accuracy, reliability, and robustness, including known failure modes
+    - Scalability, latency, and availability under expected workloads
+    - Security features aligned with your jurisdiction’s regulations (e.g., GDPR, HIPAA, FedRAMP)
+    - Data residency, sovereignty, and cloud region options to meet compliance needs
+
+    **Understand technology and vendor transparency**
+
+    - Clarity on training data provenance and governance
+    - Vendor openness about model development, fine-tuning methods, and update cadence
+    - Infrastructure dependencies and integration capabilities with your existing IT ecosystem
+    - Support for open standards and interoperability to avoid lock-in (e.g., standard APIs, model interchange formats)
+
+    **Review vendor and solution track record**
+
+    - Demonstrated enterprise or public sector deployments
+    - References relevant to your region and sector
+    - Certifications and compliance attestations applicable to your regulatory environment
+    - Support for hybrid and multi-cloud strategies or on-premises deployments
+
+    **Pricing and commercial terms**
+
+    - Transparent usage-based or subscription pricing models
+    - Availability of cost management and optimization tools
+    - Clear delineation of charges for pilot vs. production environments
+    - Contract flexibility for scaling usage or changing terms as needed
+
+    **Security, privacy, and compliance**
+
+    - Strong data protection measures, including encryption at rest and in transit
+    - Capabilities to comply with data protection regulations (e.g., GDPR for EU, CCPA for US)
+    - Auditability and logging features for traceability
+    - Support for sovereign cloud or localized data centers where required
+
+    **Responsible AI and ethical considerations**
+
+    - Alignment with your organization’s AI ethics framework and regulatory requirements
+    - Bias detection and mitigation strategies embedded in the solution
+    - Explainability features for AI outputs, especially where decisions impact citizens
+    - Human oversight mechanisms and escalation procedures
+- - '**Innovation procurement**'
+  - |-
+    **Include all above points, plus:**
+
+    - Access to sandbox or trial environments for iterative testing
+    - Flexible contracting to support phased delivery and learning cycles
+    - Clear frameworks for intellectual property rights and data ownership
+    - Opportunities for co-development or joint innovation with providers
+    - Availability of professional services and ecosystem partnerships
+- - '**Framework agreement (multiple awards) or under-threshold purchase**'
+  - |-
+    **Focus on essential due diligence:**
+
+    - Standardized compliance and security documentation
+    - Service Level Agreements (SLAs) with clear uptime and support commitments
+    - Transparent cost structures and usage monitoring
+{% endtable %}
 
 ## Evaluation criteria 
 
 As you create your evaluation criteria, [align around your metrics, what the terms really mean, and the implications](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#precision). For example, “accuracy” often comes up during evaluation. But other metrics matter as well, such as precision (which is also sometimes confused with accuracy by non-experts) and recall. In some use cases, precision and recall are trade-offs as parts of the overall accuracy of the solution. Speak to technical experts to understand the implications of these metrics in terms of false positives/negatives, and discuss relevant operational and legal implications.  
 
-```
----
-icon: checkbox
-background: green
----
-
+{% callout checkbox %}
 Your evaluation criteria will be case-dependent. Some evaluation criteria for open solicitations you may consider include:
 - **Problem fit**, including demonstrating a strong understanding of your need and the appropriateness of the solution. 
 - **AI approach and explainability**, such as model algorithm and training data, model transparency, algorithmic clarity, audit readiness.
@@ -67,6 +119,5 @@ Your evaluation criteria will be case-dependent. Some evaluation criteria for op
 - **Integration, training and operations**, such as fit with existing infrastructure, plans for training and upskilling internal staff, and ongoing support services.
 - **Risk and accountability**, like liability mechanisms, governance structures, and human-in-the-loop system design. 
 - **Financial value**, such as cost over the lifecycle and real ROI expectations.
-- **Vendor experience**, including relevant experience with similar AI solutions.  
-```
-
+- **Vendor experience**, including relevant experience with similar AI solutions.
+{% endcallout %}

@@ -1,12 +1,8 @@
 ---
+title: '*AI readiness* in the public sector'
+who: Public sector leaders and procurement teams
+what: How to support AI readiness in the public sector
 ---
-
-# *AI readiness* in the public sector
-
-```
-- Who: Public sector leaders and procurement teams
-- What: How to support AI readiness in the public sector
-```
 
 ## AI readiness in the public sector
 
@@ -53,12 +49,8 @@ Good data management matters for many reasons:
 * **AI dependency on structure:** Unlike humans, who can sometimes infer meaning from messy records, AI requires structured and standardized inputs. Data engineering creates that structure so AI models can function.  
 * **Future scalability:** Agencies that invest in strong data management and engineering now will be able to more easily modernize legacy systems and unlock advanced AI capabilities for procurement in the future.
 
-```
----
-icon: lightbulb
-background: grey
----
-## AI strategy resources
+{% callout lightbulb grey %}
+### AI strategy resources
 
 Don’t have an institutional AI strategy? Check out these resources: 
  - The Gov AI coalition has [resources](https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources) for creating AI strategies, governance frameworks and more, targeted at local-level governments.
@@ -73,7 +65,7 @@ Many countries already have national or subnational AI strategies. For example:
  - [Artificial Intelligence (AI) Action Plan](https://www.industry.gov.au/publications/australias-artificial-intelligence-action-plan) (Australia)
  - Artificial Intelligence [Guidelines](https://minciencia.gob.cl/uploads/filer_public/ae/9a/ae9a7ce7-807b-4781-9ac3-9b253bfbe735/of_n711_2023_dis_lin_ia_minciencia.pdf) and [Action Plan](https://www.minciencia.gob.cl/areas/inteligencia-artificial/politica-nacional-de-inteligencia-artificial/) (Chile) 
  - [City of Seattle 2025-2026 AI Plan](https://seattle.gov/documents/Departments/Tech/Privacy/AI/City%20of%20Seattle%202025-2026%20AI%20Plan.pdf?utm_medium=email&utm_source=govdelivery) (United States)
-```
+{% endcallout %}
 
 ### Department or agency project team AI-readiness
 
@@ -85,11 +77,7 @@ The department or agency project team that is buying AI technology knows their n
 * **Know your data.** Seek to understand your own data. Good quality data is important for good AI outputs, but may not be available for all teams at the beginning of the project. Consider your data classification requirements and ensure your AI solution will be ready to transmit and analyze the data you wish to use. Procurement can help ensure that your vendor contract addresses your specific data requirements.   
 * **Understand your capacity to actively manage your vendor relationships as part of your project implementation.** Proactive contract management and close vendor collaboration are important for projects, especially those with technology deployments. AI solutions require ongoing monitoring and performance assessment. By closely monitoring progress and maintaining open communication channels to address issues early, you can help ensure that your AI solution is working as intended. To ensure a successful collaboration, it’s important to check that your internal team has the capacity and responsibility to manage the vendor’s work following the contract award. 
 
-```
----
-icon: pin
-background: green
----
+{% callout pin %}
 ### Help for project teams to get AI-ready
 
 Lots of resources are available to help develop your project team’s approach to implementing AI in your project, including: 
@@ -97,7 +85,7 @@ Lots of resources are available to help develop your project team’s approach t
  - The U.S. General Service Administration’s [guidance](https://coe.gsa.gov/coe/ai-guide-for-government/identifying-ai-use-cases-in-your-organization/) for project teams to get AI ready
  - 18F’s De-Risking Guide has [strategies for technology vendor management](https://guides.18f.org/derisking-government-tech/vendor-management/) 
  - The Australian Government’s [AI ethics principles](https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles) to design responsible AI initiatives
-```
+{% endcallout %}
 
 ### Procurement AI-readiness
 
@@ -108,12 +96,8 @@ Procurement directors and procurement officials can do a lot to build readiness 
 * **Support cross-organizational collaboration.** Double-check you have the right people in the room. With technology like AI, your key stakeholders should be involved early and often. Your technology team is especially important – they should get involved as soon as a project team decides they need to make a purchase. Security and legal experts, and someone who can represent the voice of whoever will use or be impacted by the technology, also need to be consulted along the way as you develop requirements and evaluate proposals [and vendor claims](https://hai.stanford.edu/policy/validating-claims-about-ai-a-policymakers-guide). Usually, the project team is responsible for pulling everyone together, but encourage them to include procurement early on in strategy meetings rather than waiting to make a purchase decision, and let them know if someone is missing.  
 * **Build AI procurement expertise within your team.** Consider training procurement staff on AI basics and the dynamic sector landscape. This helps procurement professionals ask better questions and provide more strategic support to project teams.
 
-```
----
-icon: pin
-background: grey
----
-## Help for public sector procurement AI-readiness 
+{% callout pin grey %}
+### Help for public sector procurement AI-readiness 
 
 There are great resources beyond this one that support AI-readiness for procurement, and we found several helpful as we developed this guidance. Here is a selection: 
  - The UK procurement [guidelines](https://www.gov.uk/government/publications/guidelines-for-ai-procurement) for AI
@@ -124,11 +108,38 @@ There are great resources beyond this one that support AI-readiness for procurem
  - The World Economic Forum [guidance](https://www3.weforum.org/docs/WEF_AI_Procurement_in_a_Box_AI_Government_Procurement_Guidelines_2020.pdf) on AI procurement
  - PUBLIC’s [guide](https://view.publitas.com/public-1/buying-generative-ai-in-government/page/10-11) on Buying Generative AI in Government
  - The World Bank Group’s [Building Trustworthy Artificial Intelligence: Frameworks, Applications, and Self-Assessment for Readiness](https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099805309022518222)
-```
+{% endcallout %}
 
-| AI readiness: Key questions \*\*Procurement and organizational objective:\*\*Lay the groundwork for overall good AI procurement through policies and practices |  |
-| :---- | :---- |
-| **Team** | **Questions** |
-| **Procurement** | \- Can we use agile methods for our IT procurements? \- How can our procurement processes support strong collaboration between technical teams, procurement, legal, and policy stakeholders? \- What does the market for this product or service look like? How can I engage them, both to get input into the best specifications and to ensure a good, competitive process?  **Procurement risks** \- How do we guard against vendor lock-in and ensure that contracts include clear exit strategies and data portability? \- What protections do we need in place to clarify data rights, intellectual property ownership, and the handling of sensitive information? \- What is the state of our data, and how much does that need to be considered in the procurement strategy?  |
-| **Agency or department buyer** | \- How do our overall organizational mission and goals align with our AI initiatives?  \- What are our internal capability gaps? |
-| **IT/Data analytics** | \- Who inside the organization can take the lead on AI and connect the dots across teams? \- What governance structures and frameworks do we need for responsible and ethical AI adoption? \- Do we have the necessary AI literacy and understanding across relevant stakeholders? \- How will we manage internal change and encourage safe adoption of AI tools? \- How will we ensure inclusive design and testing of AI tools to reflect diverse public needs? |
+{% table %}
+title: 'AI readiness: Key questions'
+description: |-
+  **Procurement and organizational objective:**
+
+  - Lay the groundwork for overall good AI procurement through policies and practices
+headers:
+- Team
+- Questions
+rows:
+- - '**Procurement**'
+  - |-
+    - Can we use agile methods for our IT procurements?
+    - How can our procurement processes support strong collaboration between technical teams, procurement, legal, and policy stakeholders?
+    - What does the market for this product or service look like? How can I engage them, both to get input into the best specifications and to ensure a good, competitive process?
+
+    **Procurement risks**
+
+    - How do we guard against vendor lock-in and ensure that contracts include clear exit strategies and data portability?
+    - What protections do we need in place to clarify data rights, intellectual property ownership, and the handling of sensitive information?
+    - What is the state of our data, and how much does that need to be considered in the procurement strategy?
+- - '**Agency or department buyer**'
+  - |-
+    - How do our overall organizational mission and goals align with our AI initiatives?
+    - What are our internal capability gaps?
+- - '**IT/Data analytics**'
+  - |-
+    - Who inside the organization can take the lead on AI and connect the dots across teams?
+    - What governance structures and frameworks do we need for responsible and ethical AI adoption?
+    - Do we have the necessary AI literacy and understanding across relevant stakeholders?
+    - How will we manage internal change and encourage safe adoption of AI tools?
+    - How will we ensure inclusive design and testing of AI tools to reflect diverse public needs?
+{% endtable %}

@@ -1,7 +1,6 @@
 ---
+title: '*Why* procurement matters'
 ---
-
-# *Why* procurement matters
 
 Public procurement plays a key role in shaping the AI technology governments will buy and use to serve the public. Civil servants and communities are already seeing some of the benefits that are possible if implemented well, from using automation to free up tight human resources and support faster and better tech modernization, to reducing administrative burden for people applying for government services.
 
@@ -17,13 +16,8 @@ Leadership must step up to create AI governance policies and support agile procu
 
 This BuyingAI Guide brings all of this together.
 
-```
----
-icon: lightbulb
-background: green
----
-
-## Challenges for AI procurement in the public sector
+{% callout lightbulb %}
+### Challenges for AI procurement in the public sector
 
 We set out to create this guidance with and for procurement directors and officers, as well as for project teams from agencies or departments that want to buy and use AI technology.
 
@@ -32,4 +26,4 @@ Through our one-on-one conversations and [group co-creation sessions](https://ww
 1. Procurement teams want help understanding, in plain language, what to pay attention to when buying AI technology.
 2. Procurement, project, and IT/data teams seek to better collaborate and work in more agile ways to get the best products and outcomes.
 3. Public sector organizations must ready their IT, data, and project teams to adopt AI technology.
-```
+{% endcallout %}

@@ -10,9 +10,9 @@ module Chapters
   end
 
   # The chapter's description: its Who/What box's "What" line, or else its first long paragraph.
-  def self.description(content)
-    text = content[/^- What:(.+)$/, 1] ||
-           content.split("\n\n").find { |p| p.strip.length > 50 && !p.strip.start_with?("#", "```") } ||
+  def self.description(doc)
+    text = doc.data["what"] ||
+           doc.content.split("\n\n").find { |p| p.strip.length > 50 && !p.strip.start_with?("#", "{%") } ||
            ""
     text = plain_text(text)
     text.length > 160 ? "#{text[0, text.rindex(" ", 159)]}…" : text
@@ -37,11 +37,12 @@ module Chapters
       raise "_data/sections.yml: no section for _chapters/#{documents.keys.first}.md" if documents.any?
 
       chapters.each.with_index(1) do |(doc, section, chapter), order|
-        heading = doc.content[/^#\s+(.+)$/, 1].to_s.strip
+        # The title in front matter is Markdown. The page's title is its plain text.
+        heading = doc.data.fetch("title")
         doc.data.merge!(
           "title" => Chapters.plain_text(heading),
           "heading" => heading,
-          "description" => Chapters.description(doc.content),
+          "description" => Chapters.description(doc),
           "section" => section,
           "chapter" => chapter,
           # Number the saved PDF by the chapter's position, so that downloads sort in reading order.
@@ -58,10 +59,9 @@ module Chapters
     def print_page(site, doc)
       page = Jekyll::PageWithoutAFile.new(site, site.source, doc.url, "print.md")
       page.content = doc.content
+      page.data.merge!(doc.data.slice("title", "heading", "subtitle", "who", "what", "section"))
       page.data.merge!(
         "layout" => "print",
-        "title" => doc.data["title"],
-        "section" => doc.data["section"],
         "canonical_url" => doc.url,
         "print" => true,
         "sitemap" => false
@@ -78,6 +78,11 @@ module Chapters
 
     def plain_text(input)
       Chapters.plain_text(input.to_s)
+    end
+
+    # Text with its "**bold**" Markdown as <strong> elements.
+    def bold(input)
+      CGI.escapeHTML(input.to_s).gsub(/\*\*([^*]+?)\*\*/) { %(<strong class="font-bold">#{$1}</strong>) }
     end
   end
 end

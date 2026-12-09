@@ -1,12 +1,8 @@
 ---
+title: Ways to _buy AI_
+who: Procurement, project, and technology teams
+what: Description of AI use cases, aligned with type of AI feature, customization level, primary purchase type, commercial model (pricing and contract type), commercial risks, AI risks, and common procurement methods.
 ---
-
-# Ways to _buy AI_
-
-```
-- Who: Procurement, project, and technology teams
-- What: Description of AI use cases, aligned with type of AI feature, customization level, primary purchase type, commercial model (pricing and contract type), commercial risks, AI risks, and common procurement methods.
-```
 
 Governments often purchase AI through three pathways: **“Off-the-shelf”** for commercially available AI solutions for quick, common needs, **“Customize”** for proven AI systems to fit specific processes, or **“Build”** for new AI solutions for strategic, high-stakes, or emerging challenges. Your procurement pathway should be determined by **your use case**, and informed by other factors such as **risks.**
 
@@ -16,15 +12,11 @@ Not all AI enters the public sector through these pathways. Sometimes AI isn’t
 
 Do you feel stuck? We’ve heard over and over again that teams don’t feel they have a choice when it comes to which pathway they pursue. If this is you, check out the **Hacks for better AI procurement** section for ideas on how to get the most out of your procurement if you can't choose the method.
 
-[PROCUREMENT_PATHWAYS]
+{% include procurement-pathways.html %}
+
 **Download the table: [Use cases for procurement pathways](https://www.open-contracting.org/wp-content/uploads/2025/11/BuyingAI-table-usecases.pdf)**
 
-```
----
-icon: lightbulb
-background: grey
----
-
+{% callout lightbulb grey %}
 **Buying off-the-shelf is often pursued when…**
 **Use case:** Solutions are well-established and standardized
 **ROI:** Clear ROI can be more easily demonstrated
@@ -40,4 +32,4 @@ background: grey
 **Data security:** Custom solutions required
 **Timeline:** Sufficient time to accommodate agile development
 **Vendors:** Pool of vendors with known capabilities, newer vendors and collaborations are needed
-```
+{% endcallout %}

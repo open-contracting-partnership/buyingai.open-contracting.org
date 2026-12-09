@@ -476,3 +476,18 @@ details[open] > .collapsible-header .collapsible-icon {
   font-style: normal;
   padding: 0.125rem 0.25rem;
 }
+
+/* Headings in Markdown, linked by their IDs below the sticky header and sections navbar. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "GT Eesti Display", Arial, Helvetica, sans-serif;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+/* Images in Markdown, centered and no wider than the text. */
+.prose img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  max-width: 100%;
+  object-fit: contain;
+}

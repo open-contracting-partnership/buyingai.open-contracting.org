@@ -1,0 +1,7 @@
+{%- comment %} A text with **bold** spans, truncated to the max number of characters with a "See more" toggle, unless printing. {% endcomment -%}
+{%- assign text = include.text | default: "" -%}
+{%- if text.size > include.max and page.print != true -%}
+<p class="{{ include.class }} [word-break:break-word] [overflow-wrap:break-word]" data-truncated>{{ text | slice: 0, include.max | append: "..." | bold }}</p><p class="{{ include.class }} [word-break:break-word] [overflow-wrap:break-word]" hidden data-full>{{ text | bold }}</p><button type="button" class="mt-2 text-xs font-semibold text-black underline" data-see-more>See more</button>
+{%- else -%}
+<p class="{{ include.class }} [word-break:break-word] [overflow-wrap:break-word]">{{ text | bold }}</p>
+{%- endif -%}

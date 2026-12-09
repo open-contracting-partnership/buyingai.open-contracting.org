@@ -1,14 +1,9 @@
 ---
+title: '*Hacks* for better AI procurement'
+subtitle: Or, tips for navigating complex procurements in imperfect situations
+who: Procurement and project teams
+what: Practical strategies to get the most from AI procurements, including off-the-shelf purchases
 ---
-
-# *Hacks* for better AI procurement
-
-## Or, tips for navigating complex procurements in imperfect situations
-
-```
-- Who: Procurement and project teams
-- What: Practical strategies to get the most from AI procurements, including off-the-shelf purchases
-```
 
 We know that not everyone lives in a world where great tech procurement feels possible. AI technology is advancing quickly, which means the best solution today may not be the best solution in a few years, making flexibility and adaptability more important than ever. But maybe you have no institutional AI strategy, feel unable to buy technology using an agile approach, or have decentralized procurement that makes it hard to ensure the right people are in the room. 
 
@@ -44,16 +39,11 @@ You can also aim to be as agile and innovative as is feasible while working insi
    \- Partner with smaller, agile vendors that are already on the MAS. They might be able to work with you through existing contracts.  
    \- Leverage cooperative agreements: Some schedules allow you to use solutions procured by other agencies.
 
-```
----
-icon: lightbulb
-background: green
----
+{% callout lightbulb %}
 ### Resources on buying off-the-shelf
 
  - A [blog about platforms and AI](https://adhoc.team/2025/07/30/platforms-and-ai-a-new-approach-to-government-software-delivery/) by Mark Headd
  - A blog post about [“Fake COTS -commercial, off the shelf software-” and the one-day rule](https://sboots.ca/2020/09/16/fake-cots-and-the-one-day-rule/) by Sean Boots
  - This [procurement of AI guide](https://wwps.microsoft.com/wp-content/uploads/2024/11/MovingfromWhyAItoHowtoAI_APlaybookforGovernmentsProcuringAIandGenAI.pdf) by IDC and sponsored by Microsoft offers a framework and tips on how to leverage AI offers by cloud service providers
  - This [toolkit](https://connectedbydata.org/resources/worker-voice-procurement-guidance-wales) by Connected by Data and Trade Unions Congress Wales provides an actionable framework for empowering worker voice throughout the procurement process for digital and AI systems
-```
-
+{% endcallout %}
