@@ -373,7 +373,8 @@ details[open] > .collapsible-header .collapsible-icon {
   color: #1a8a7f;
 }
 
-.prose a[href^="http"]::after {
+/* Mark external links. Links to the guide itself stay absolute, so that they work in the PDFs. */
+.prose a[href^="http"]:not([href*="//buyingai.open-contracting.org"])::after {
   content: " ↗";
   font-size: 0.875em;
   opacity: 0.6;
