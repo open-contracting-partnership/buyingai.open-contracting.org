@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="relative w-11/12 mx-auto max-w-7xl py-12 md:py-24 z-0">
+  <div class="flex flex-col lg:flex-row gap-12 items-center">
+    <div class="w-full lg:w-[33.33%]">
+      <h1 class="text-4xl md:text-7xl font-bold bg-gradient-to-r from-[#D6E100] to-[#23B2A7] bg-clip-text text-transparent leading-tight font-gteesti-display">Buying AI</h1>
+      <p class="mt-2 text-2xl lg:text-3xl xl:text-4xl text-black font-gteesti-pro-display font-bold">Tips and tools for public <br> procurement</p>
+    </div>
+    <div class="w-full lg:w-[66.66%]">
+      {% include carousel.html %}
+    </div>
+  </div>
+</div>
+<div class="w-11/12 mx-auto lg:ml-auto max-w-[1000px] lg:mr-[68px]">
+  <div id="introduction" class="rounded-[10px] bg-[linear-gradient(91deg,_#FFF_0.16%,_rgba(255,255,255,0.70)_100%)] shadow-[0_10px_40px_0_rgba(0,0,0,0.10)] backdrop-blur-[15px] lg:pt-28 lg:pl-20 lg:pr-28 lg:pb-36 p-8">
+    <h2 class="text-[#353535] text-3xl lg:text-4xl xl:text-5xl font-bold font-gteesti-display">{{ page.heading }}</h2>
+    <div class="lg:mt-12 mt-8 !space-y-6 lg:!space-y-8 text-xl lg:text-2xl prose prose-xl max-w-none prose-p:my-0">
+{{ content }}
+    </div>
+    <a href="/chapter/why-procurement-matters#content" class="inline-flex mt-8 py-2 pl-3 pr-8 gap-x-2.5 bg-[#AFCB4E] text-black rounded hover:bg-[#AFCB4E] transition-colors text-lg lg:text-xl uppercase font-bold font-gteesti-pro-display">
+      <img src="/assets/images/arrow-left.svg" alt="Arrow left" width="28.2" height="28.2">
+      <span>Get started</span>
+    </a>
+    <p class="mt-6 text-lg lg:text-xl text-[#353535]">Prefer to read offline? <a href="{{ site.full_guide_pdf_url }}" class="underline">Download the full guide</a> (PDF).</p>
+  </div>
+</div>

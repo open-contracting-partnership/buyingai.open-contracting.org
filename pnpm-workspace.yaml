@@ -3,6 +3,7 @@ trustPolicy: no-downgrade
 trustPolicyExclude:
   - chromium-bidi # Published from Chromium, without provenance
 allowBuilds:
+  "@parcel/watcher": false # via @tailwindcss/cli, which installs its prebuilt binary
   "@tailwindcss/oxide": false
   esbuild: false # via tsx
   puppeteer: false # Chrome is installed with: pnpm exec puppeteer browsers install chrome

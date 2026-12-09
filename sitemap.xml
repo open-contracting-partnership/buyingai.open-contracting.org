@@ -1,0 +1,12 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ "/" | absolute_url }}</loc></url>
+{%- for section in site.data.sections %}
+{%- for chapter in section.chapters %}
+<url><loc>{{ chapter.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+{%- endfor %}
+</urlset>

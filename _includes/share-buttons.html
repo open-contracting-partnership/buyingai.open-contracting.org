@@ -1,0 +1,6 @@
+{%- assign targets = "Twitter,LinkedIn,Facebook" | split: "," %}
+{%- for target in targets %}
+<button type="button" aria-label="Share on {{ target }}" class="{{ include.class }}" data-share="{{ target | downcase }}">
+  <img src="/assets/images/{{ target | downcase }}-icon.svg" alt="{{ target }}" width="{{ include.size }}" height="{{ include.size }}">
+</button>
+{%- endfor %}

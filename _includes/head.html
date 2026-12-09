@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.title %}
+{%- assign title = page.title | append: " - Buying AI" %}
+{%- else %}
+{%- assign title = site.title %}
+{%- endif %}
+<title>{{ title | escape }}</title>
+{%- if page.robots %}
+<meta name="robots" content="{{ page.robots }}">
+{%- endif %}
+{%- if page.canonical_url %}
+<link rel="canonical" href="{{ page.canonical_url | absolute_url }}">
+{%- endif %}
+{%- unless page.print or page.metadata == false %}
+{%- assign description = page.description | default: site.description %}
+{%- assign image_alt = page.title | default: "Open Contracting Partnership" %}
+<meta name="description" content="{{ description | escape }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ page.url | replace: "/index.html", "/" | absolute_url }}">
+<meta property="og:site_name" content="Open Contracting Partnership">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ "/images/og-image.png" | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ image_alt | escape }}">
+<meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+{%- endunless %}
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/assets/css/main.css">

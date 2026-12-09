@@ -1,0 +1,93 @@
+---
+layout: default
+---
+{%- comment %} Show the sidebar on desktop and hide it on mobile, before it's painted. {% endcomment %}
+<script>document.documentElement.dataset.sidebar = matchMedia("(min-width: 768px)").matches ? "open" : "closed";</script>
+<div class="min-h-screen bg-[#EFEEEF]">
+  {% include navbar.html %}
+
+  <div class="flex relative">
+    <div class="fixed inset-0 bg-black/50 z-40 hidden sidebar-open:max-lg:block" aria-hidden="true" data-sidebar-toggle></div>
+
+    {%- comment %} Fixed on mobile, sticky on desktop. Fill the window below the header. {% endcomment %}
+    <aside class="bg-white border-r border-gray-200 transition-all duration-300 h-[calc(100dvh-var(--header-height))] z-50 fixed top-(--header-height) lg:sticky sidebar-open:w-[366px] sidebar-open:translate-x-0 sidebar-closed:w-full sidebar-closed:-translate-x-full sidebar-closed:overflow-hidden sidebar-closed:lg:w-0 sidebar-closed:lg:translate-x-0">
+      <div class="flex h-full">
+        <div class="shrink p-4 border-r border-[#3D393D]/20">
+          <button type="button" class="size-5 rounded-full bg-[#92C36F] grid place-items-center text-white transition-colors z-10 cursor-pointer" aria-label="Close sidebar" data-sidebar-toggle>
+            {% include icons/x.svg size=16 %}
+          </button>
+        </div>
+        <div class="flex-1 flex flex-col">
+          <div class="p-5">
+            <p class="text-base font-medium text-black">Table of content</p>
+          </div>
+          <nav aria-label="Table of contents" class="space-y-0 flex-1 min-h-0 overflow-y-auto overscroll-contain" data-toc>
+            {%- for section in site.data.sections %}
+            {%- assign active_section = false %}
+            {%- if section.number == page.section.number %}{% assign active_section = true %}{% endif %}
+            <div class="relative p-1">
+              <div class="flex items-center py-3 px-4">
+                {%- if active_section %}
+                <div class="w-2 h-10 rounded-tr-lg rounded-br-lg flex-shrink-0 absolute left-0" style="background-color: {{ section.color }}"></div>
+                {%- endif %}
+                <div class="flex items-center">
+                  <span class="text-sm font-gteesti-display text-black {% if active_section %}font-bold{% else %}font-medium{% endif %} mr-2">{{ section.label }}</span>
+                  <span class="text-sm font-gteesti-display text-black {% if active_section %}font-bold{% else %}font-medium{% endif %}">{{ section.title }}</span>
+                </div>
+              </div>
+              <ul class="space-y-1 ml-6 border-l border-black">
+                {%- for chapter in section.chapters %}
+                <li>
+                  {%- if chapter.url == page.url %}
+                  <a href="{{ chapter.url }}#content" class="block px-3 py-2 text-sm transition-colors rounded font-medium" style="background-color: {{ section.color }}30" aria-current="page" data-current>{{ chapter.title }}</a>
+                  {%- else %}
+                  <a href="{{ chapter.url }}#content" class="block px-3 py-2 text-sm transition-colors rounded text-gray-600 hover:bg-gray-50 hover:text-gray-800">{{ chapter.title }}</a>
+                  {%- endif %}
+                </li>
+                {%- endfor %}
+              </ul>
+            </div>
+            {%- endfor %}
+          </nav>
+        </div>
+      </div>
+    </aside>
+
+    <div class="transition-all duration-300 w-full lg:flex-1">
+      <div class="min-h-screen">
+        <div id="content" class="px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-8 sm:pb-12 transition-all duration-300 w-full lg:max-w-4xl lg:mx-auto scroll-mt-(--scroll-offset)">
+          <div class="max-w-3xl mx-auto">
+            <article class="bg-white rounded-lg shadow-sm p-4 sm:p-8 pt-12 lg:p-12 mb-8">
+              <div class="{% include prose-classes.html %}" style="--section-color: {{ page.section.color }}">
+{{ content }}
+              </div>
+            </article>
+            <div class="flex justify-between items-center">
+              <div>
+                {%- if page.previous_chapter %}
+                <a href="{{ page.previous_chapter.url }}#content" class="flex items-center gap-2 text-gray-600 hover:text-black transition-colors group">
+                  {% include icons/arrow-left.svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" %}
+                  <span class="text-sm">{{ page.previous_chapter.heading | highlight_emphasis }}</span>
+                </a>
+                {%- endif %}
+              </div>
+              <div>
+                {%- if page.next_chapter %}
+                <a href="{{ page.next_chapter.url }}#content" class="flex items-center gap-2 text-gray-600 hover:text-black transition-colors group">
+                  <span class="text-sm">{{ page.next_chapter.heading | highlight_emphasis }}</span>
+                  {% include icons/arrow-right.svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" %}
+                </a>
+                {%- endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="/pdfs/{{ page.slug }}.pdf" download="{{ page.download_name }}" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 bg-[#D6E100] text-black rounded-full shadow-lg hover:bg-[#B5C115] transition-all duration-300 hover:shadow-xl no-print cursor-pointer" aria-label="Download chapter (PDF)">
+    {% include icons/download.svg class="size-5" %}
+    <span class="hidden sm:inline font-medium">Download chapter (PDF)</span>
+  </a>
+</div>

@@ -1,0 +1,55 @@
+# The guide's sections and chapters, in reading order. A chapter's slug is its file's name in _chapters/, and its title
+# here is its label in the navigation. Its page's title is its file's first heading.
+- title: Introduction
+  color: "#D6E100"
+  chapters:
+    - slug: why-procurement-matters
+      title: Why procurement matters
+    - slug: who-this-guide-is-for
+      title: Who this guide is for
+    - slug: how-to-use-this-guide
+      title: How to use this guide
+    - slug: about-us
+      title: About us
+- title: AI readiness
+  color: "#AEC64E"
+  chapters:
+    - slug: 05-ai-basics
+      title: AI basics
+    - slug: 06-ai-readiness-in-the-public-sector
+      title: AI readiness in the public sector
+    - slug: 07-your-role-as-a-procurement-officer
+      title: Your role as a procurement officer
+    - slug: 08-ai-adoption-myth-busting
+      title: AI adoption myth-busting
+- title: How to buy AI
+  color: "#92BA6C"
+  chapters:
+    - slug: 09-ways-to-buy-ai
+      title: Ways to buy AI
+    - slug: 10-hacks-for-better-ai-procurement
+      title: Hacks for better AI procurement
+    - slug: 11-planning-and-procurement-strategy-tips
+      title: Planning and procurement strategy tips
+- title: Tips and tools
+  color: "#6CBA8C"
+  chapters:
+    - slug: 12-who-to-involve
+      title: Who to involve
+    - slug: 13-solicitation-tips
+      title: Solicitation tips
+    - slug: 14-evaluation-tips
+      title: Evaluation tips
+    - slug: 15-contract-clauses
+      title: Contract clauses
+    - slug: 16-contract-management-tips-roles-and-responsibilities
+      title: Contract management tips, roles, and responsibilities
+    - slug: 17-key-questions-to-ask
+      title: Key questions to ask
+- title: Resources
+  color: "#23B2A7"
+  chapters:
+    - slug: 18-case-studies
+      title: Case studies
+    - slug: 19-technical-annex-rfp-questions-and-evaluation
+      title: "Technical annex: RFP questions and evaluation"

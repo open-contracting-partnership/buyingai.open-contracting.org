@@ -2,8 +2,6 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 
-const OUT_DIR = path.join(process.cwd(), "out");
-
 const CONTENT_TYPES: Record<string, string> = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
@@ -20,9 +18,9 @@ const CONTENT_TYPES: Record<string, string> = {
 };
 
 // Resolve URLs the way Cloudflare Pages does: "/a/b" serves "a/b", "a/b.html" or "a/b/index.html".
-function resolveFile(urlPath: string): string | undefined {
-  const base = path.join(OUT_DIR, decodeURIComponent(urlPath));
-  if (!base.startsWith(OUT_DIR)) {
+function resolveFile(root: string, urlPath: string): string | undefined {
+  const base = path.join(root, decodeURIComponent(urlPath));
+  if (!base.startsWith(root)) {
     return undefined;
   }
   return [base, `${base}.html`, path.join(base, "index.html")].find(
@@ -30,11 +28,12 @@ function resolveFile(urlPath: string): string | undefined {
   );
 }
 
-// Serve the static export in out/, on the given port (0 for any free port).
-export function serve(port = 0): Promise<http.Server> {
+// Serve the built site in a directory, on the given port (0 for any free port).
+export function serve(port = 0, directory = "_site"): Promise<http.Server> {
+  const root = path.resolve(directory);
   const server = http.createServer((req, res) => {
-    const file = resolveFile(new URL(req.url ?? "/", "http://localhost").pathname);
-    const notFound = path.join(OUT_DIR, "404.html");
+    const file = resolveFile(root, new URL(req.url ?? "/", "http://localhost").pathname);
+    const notFound = path.join(root, "404.html");
     if (!file && !fs.existsSync(notFound)) {
       res.writeHead(404).end();
       return;
@@ -48,8 +47,9 @@ export function serve(port = 0): Promise<http.Server> {
   return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve(server)));
 }
 
-// Usage: tsx scripts/serve.ts [port]
+// Usage: tsx scripts/serve.ts [port] [directory]
 if (process.argv[1]?.endsWith("serve.ts")) {
   const port = Number(process.argv[2] ?? 8000);
-  serve(port).then(() => console.log(`Serving out/ at http://127.0.0.1:${port}`));
+  const directory = process.argv[3] ?? "_site";
+  serve(port, directory).then(() => console.log(`Serving ${directory}/ at http://127.0.0.1:${port}`));
 }
