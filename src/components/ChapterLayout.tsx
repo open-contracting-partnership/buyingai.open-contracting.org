@@ -22,15 +22,12 @@ function hexToRgba(hex: string, opacity: number): string {
   return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 }
 
-// Scroll to the URL's fragment, below the sticky header (117px) and navbar (60px), with a margin.
+// Scroll to the URL's fragment, which leaves space above it by its scroll-margin-top.
 function scrollToHash() {
   const hash = window.location.hash;
   const targetElement = hash && document.getElementById(hash.substring(1));
   if (targetElement) {
-    window.scrollTo({
-      top: targetElement.getBoundingClientRect().top + window.pageYOffset - 200,
-      behavior: "smooth",
-    });
+    targetElement.scrollIntoView({ behavior: "smooth" });
   }
 }
 
@@ -134,13 +131,13 @@ export function ChapterLayout({ currentSlug, children, structure }: ChapterLayou
           <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={toggleSidebar} aria-hidden="true" />
         )}
 
-        {/* Sidebar - Fixed on mobile, sticky on desktop. Fill the window below the header (py-7 = 28px * 2 + 61px logo = 117px). */}
+        {/* Sidebar - Fixed on mobile, sticky on desktop. Fill the window below the header. */}
         <aside
-          className={`bg-white border-r border-gray-200 transition-all duration-300 h-[calc(100dvh-117px)] z-50 ${
+          className={`bg-white border-r border-gray-200 transition-all duration-300 h-[calc(100dvh-var(--header-height))] z-50 ${
             // Render the sidebar as visible until mounted.
             !isMounted || sidebarVisible
-              ? "w-[366px] fixed top-[117px] translate-x-0 lg:sticky"
-              : "fixed top-[117px] w-full -translate-x-full overflow-hidden lg:sticky lg:w-0 lg:translate-x-0"
+              ? "w-[366px] fixed top-(--header-height) translate-x-0 lg:sticky"
+              : "fixed top-(--header-height) w-full -translate-x-full overflow-hidden lg:sticky lg:w-0 lg:translate-x-0"
           }`}
         >
           <div className="flex h-full">
@@ -238,7 +235,7 @@ export function ChapterLayout({ currentSlug, children, structure }: ChapterLayou
             <div
               id="content"
               className="px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-8 sm:pb-12 transition-all duration-300 w-full lg:max-w-4xl lg:mx-auto"
-              style={{ scrollMarginTop: "200px" }}
+              style={{ scrollMarginTop: "var(--scroll-offset)" }}
             >
               {children}
             </div>

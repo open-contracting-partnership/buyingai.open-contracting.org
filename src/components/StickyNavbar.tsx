@@ -22,15 +22,9 @@ export function StickyNavbar({ structure, currentSlug, sidebarVisible, onToggleS
   const currentSectionNumber = current?.section.number ?? 1;
 
   return (
-    <nav
-      aria-label="Sections"
-      className="fixed left-0 right-0 z-40 bg-[#D6E100]"
-      style={{
-        top: "117px", // Position below the main header (py-7 = 28px*2 + 61px logo = 117px)
-      }}
-    >
+    <nav aria-label="Sections" className="fixed top-(--header-height) left-0 right-0 z-40 bg-[#D6E100]">
       {/* Chapter Indicator Bar */}
-      <div className="h-[60px] flex overflow-x-auto overflow-y-hidden scrollbar-hide">
+      <div className="h-(--navbar-height) flex overflow-x-auto overflow-y-hidden scrollbar-hide">
         {/* Sidebar Space - Only when sidebar is visible, on desktop */}
         {sidebarVisible && <div className="hidden md:block w-[366px] bg-transparent flex-shrink-0">&nbsp;</div>}
 

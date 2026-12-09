@@ -209,7 +209,7 @@ function markdownComponents(highlightColor: string, print: boolean): Components 
         {...props}
         id={id}
         className={`${className || ""} font-gteesti-display`}
-        style={{ scrollMarginTop: "200px" }}
+        style={{ scrollMarginTop: "var(--scroll-offset)" }}
       >
         {wrapItalicWithBackground(children, highlightColor)}
       </Tag>

@@ -69,6 +69,13 @@
 :root {
   --background: #f2f3f4;
   --foreground: #000000;
+  --logo-height: 61px;
+  /* The sticky header's height: its padding (py-7) and the logo. */
+  --header-height: calc(28px * 2 + var(--logo-height));
+  /* The chapter pages' sticky sections navbar's height. */
+  --navbar-height: 60px;
+  /* The space above a linked heading: the header, the sections navbar and a margin. */
+  --scroll-offset: calc(var(--header-height) + var(--navbar-height) + 23px);
 }
 
 @theme inline {
