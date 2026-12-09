@@ -14,6 +14,9 @@ interface BannerCarouselProps {
 // The carousel's padding (p-4), and the space to leave between an opened section and the carousel's edge.
 const PADDING = 16;
 
+// The narrowest that an expanded section gets on desktop, before the collapsed sections narrow.
+const MIN_EXPANDED_WIDTH = 280;
+
 // A section's width and left margin, in pixels. Sections overlap, except an expanded section on mobile.
 function sectionLayout(isMobile: boolean, isExpanded: boolean, isFirst: boolean) {
   const width = isMobile ? (isExpanded ? 320 : 100) : isExpanded ? 400 : 120;
@@ -110,6 +113,19 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
   // On mobile, the clicked section is open. On desktop, the hovered section is open, or else the initial section.
   const expandedSection = isMobile ? clickedSection : (hoveredSection ?? initialSection);
 
+  // On desktop, narrow the expanded section to fit the carousel, down to a minimum, then the collapsed sections.
+  const count = structure.sections.length;
+  const margins = structure.sections.reduce(
+    (sum, section, idx) => sum + sectionLayout(false, section.number === expandedSection, idx === 0).marginLeft,
+    0,
+  );
+  const expandedWidth = sectionLayout(false, true, false).width;
+  const collapsedWidth = sectionLayout(false, false, false).width;
+  const desktopWidths = {
+    expanded: `clamp(${MIN_EXPANDED_WIDTH}px, calc(100% - ${(count - 1) * collapsedWidth + margins}px), ${expandedWidth}px)`,
+    collapsed: `min(${collapsedWidth}px, calc((100% - ${MIN_EXPANDED_WIDTH + margins}px) / ${count - 1}))`,
+  };
+
   return (
     <div
       ref={containerRef}
@@ -119,6 +135,7 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
         const color = getSectionColor(section.number);
         const shouldExpand = section.number === expandedSection;
         const { width, marginLeft } = sectionLayout(isMobile, shouldExpand, idx === 0);
+        const cssWidth = isMobile ? `${width}px` : shouldExpand ? desktopWidths.expanded : desktopWidths.collapsed;
 
         const firstChapterSlug = section.chapters[0]?.slug;
 
@@ -127,8 +144,8 @@ export function BannerCarousel({ structure }: BannerCarouselProps) {
             key={section.number}
             className="@container h-full transition-all duration-300 overflow-visible relative"
             style={{
-              width: `${width}px`,
-              minWidth: `${width}px`,
+              width: cssWidth,
+              minWidth: cssWidth,
               marginLeft: `${marginLeft}px`,
               zIndex: shouldExpand ? 10 : 5 - idx,
             }}
