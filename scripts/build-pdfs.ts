@@ -1,15 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
-import { SITE_TITLE } from "../src/lib/metadata";
 import { serve } from "./serve";
 
-const OUT_DIR = path.join(process.cwd(), "out");
+const OUT_DIR = path.join(process.cwd(), "_site");
 const PDF_DIR = path.join(OUT_DIR, "pdfs");
+
+const SITE_TITLE = fs.readFileSync(path.join(process.cwd(), "_config.yml"), "utf8").match(/^title: "(.+)"$/m)?.[1];
 
 // Chrome renders the header in isolation: it can't load external resources, and it can only use installed fonts.
 // The deploy workflow installs GT Eesti Text with scripts/install-fonts.py.
-const LOGO = fs.readFileSync(path.join(process.cwd(), "src/app/assets/images/logo-grey.svg")).toString("base64");
+const LOGO = fs.readFileSync(path.join(process.cwd(), "assets/images/logo-grey.svg")).toString("base64");
 const HEADER_TEMPLATE = `
 <div style="width: 100%; margin: 0 15mm; display: flex; justify-content: space-between; align-items: center; font-family: 'GT Eesti Text', Helvetica, Arial, sans-serif; font-size: 8pt; color: #000;">
   <div>
