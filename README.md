@@ -61,13 +61,15 @@ On each pull request and push, the deploy workflow builds the site and the PDFs,
 ```bash
 uv run scripts/check_redirects.py
 uv run scripts/check_pages.py
+uv run scripts/check_files.py
 uv run scripts/check_links.py
 uv run scripts/check_markup.py
 ```
 
 - `check_redirects.py` checks that each rule in `_redirects` is `SOURCE TARGET 301`, that its source is unique and isn't a page, and that its target is a page, not another redirect. So, to rename or delete a chapter, redirect its paths, and change the redirects that led to it.
-- `check_pages.py` checks that the static files that pages and stylesheets refer to exist, that each static file is used, and that the sitemap's URLs are pages.
-- `check_links.py` lists links to pages that don't exist, and to IDs that their pages don't have.
+- `check_pages.py` checks that the sitemap's URLs are pages, and that the search index has every chapter.
+- `check_files.py` lists the static files in `assets/` that nothing uses.
+- `check_links.py` lists links to pages and files that don't exist, and to IDs that their pages don't have. Links are `href`, `src` and `content` attributes, and stylesheets' `url()`.
 - `check_markup.py` lists Markdown, Liquid or HTML that didn't render, links whose text starts or ends with a space or punctuation, and bold or italics that are empty, or that only a space separates from the next bold or italics.
 
 ## Accessibility
@@ -111,7 +113,7 @@ In YAML, write emphasis with underscores (`_text_` and `__text__`): a value that
 
 Its body is Markdown ([kramdown](https://kramdown.gettalong.org/syntax.html)), with these tags:
 
-- A callout box. The icon is a file in `icons/`. Add `grey` for a grey background.
+- A callout box. The icon is a file in `assets/icons/`. Add `grey` for a grey background.
 
   ```liquid
   {% callout lightbulb grey %}

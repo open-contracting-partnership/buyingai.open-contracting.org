@@ -38,6 +38,7 @@ jobs:
           python scripts/build_pdfs.py
       - run: python scripts/check_redirects.py
       - run: python scripts/check_pages.py
+      - run: python scripts/check_files.py
       - run: python scripts/check_links.py
       - run: python scripts/check_markup.py
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
