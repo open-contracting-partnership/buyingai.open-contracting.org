@@ -104,6 +104,12 @@ function showRegion(region) {
       node.replaceWith(fragment);
     });
   }
+  // Share the page in the reader's region.
+  for (const link of document.querySelectorAll("a[data-share]")) {
+    const share = new URL(link.href);
+    share.searchParams.set(link.dataset.share, withRegion(share.searchParams.get(link.dataset.share), region));
+    link.href = share;
+  }
   root.classList.remove("region-pending");
 }
 
