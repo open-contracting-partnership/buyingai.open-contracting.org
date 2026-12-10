@@ -23,20 +23,23 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          activate-environment: true
+      - run: uv pip sync requirements.txt
       - name: Install GT Eesti for the PDF page header
         run: |
-          uv run --group pdfs scripts/install_fonts.py
+          python scripts/install_fonts.py
           fc-cache -f
       - name: Build
         env:
           JEKYLL_ENV: production
         run: |
           scripts/build.sh
-          uv run --group pdfs scripts/build_pdfs.py
-      - run: uv run scripts/check_redirects.py
-      - run: uv run scripts/check_pages.py
-      - run: uv run scripts/check_links.py
-      - run: uv run scripts/check_markup.py
+          python scripts/build_pdfs.py
+      - run: python scripts/check_redirects.py
+      - run: python scripts/check_pages.py
+      - run: python scripts/check_links.py
+      - run: python scripts/check_markup.py
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         name: Deploy
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0

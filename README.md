@@ -11,7 +11,11 @@ Install dependencies:
 ```bash
 bundle install
 pnpm install
+uv venv
+uv pip sync requirements.txt
 ```
+
+The Python requirements, for the PDFs, are in `requirements.in`. After changing it, update `requirements.txt` with `uv pip compile requirements.in -o requirements.txt`.
 
 Build the site to `_site/`, then serve it as Cloudflare Pages does, and open <http://127.0.0.1:4100>:
 
@@ -35,7 +39,7 @@ Build the site, then print each chapter's print page to `_site/pdfs/`:
 
 ```bash
 scripts/build.sh
-uv run --group pdfs scripts/build_pdfs.py
+uv run scripts/build_pdfs.py
 ```
 
 Google Analytics is included only when `JEKYLL_ENV=production`.
