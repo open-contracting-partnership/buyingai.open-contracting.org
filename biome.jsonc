@@ -10,8 +10,18 @@
     "lineWidth": 119
   },
   "files": {
-    // Chapters copied from Google Docs, whose Markdown syntax the renderers rely on. Images, displayed with img.
-    "includes": ["**", "!content", "!**/*.svg"]
+    "includes": [
+      "**",
+      // Chapters exported from Google Docs.
+      "!_chapters",
+      // Jekyll's templates and includes, whose Liquid Biome can't parse.
+      "!**/*.html",
+      // Jekyll's front matter, which Biome can't parse.
+      "!index.md",
+      "!assets/js/terms.js",
+      // Images, displayed with img.
+      "!**/*.svg"
+    ]
   },
   "css": {
     "parser": {
@@ -20,7 +30,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/app/globals.css"],
+      "includes": ["assets/css/main.css"],
       "linter": {
         "rules": {
           "complexity": {
@@ -30,48 +40,6 @@
           "style": {
             // Orders rules by component, not by specificity.
             "noDescendingSpecificity": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/components/ChapterContent.tsx", "src/components/CustomTable.tsx"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            // Server components, rendered once at build time, never reconcile their lists.
-            "noArrayIndexKey": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/components/ChapterContent.tsx"],
-      "linter": {
-        "rules": {
-          "performance": {
-            // The static export can't optimize images, and Markdown images have no dimensions.
-            "noImgElement": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "src/components/ChapterLayout.tsx",
-        "src/components/GlossaryProvider.tsx",
-        "src/hooks/useIntersectionObserver.ts"
-      ],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "useExhaustiveDependencies": {
-              "level": "error",
-              "options": {
-                // Effects re-run when the chapter or content changes.
-                "reportUnnecessaryDependencies": false
-              }
-            }
           }
         }
       }

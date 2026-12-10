@@ -10,13 +10,13 @@ const knownWarnings = [
     // color-contrast rule checks the actual contrast)
     // https://www.w3.org/WAI/WCAG21/Techniques/failures/F24
     rules: ["WCAG2AA.Principle1.Guideline1_4.1_4_3_F24.F24.FGColour"],
-    selectors: ["img[data-nimg]", "article td[style]"],
+    selectors: ["article td[style]"],
   },
   {
-    // "This element has "position: fixed"." (the header, section bar, sidebar, menu and download button)
+    // "This element has "position: fixed"." (the header, its menus, the section bar, sidebar and download button)
     // https://www.w3.org/WAI/WCAG21/Understanding/reflow.html
     rules: ["WCAG2AA.Principle1.Guideline1_4.1_4_10.C32,C31,C33,C38,SCR34,G206"],
-    selectors: ["header .fixed", "nav[aria-label='Sections']", "aside", "a[download]"],
+    selectors: ["header .fixed", "header [popover]", "nav[aria-label='Sections']", "aside", "a[download]"],
   },
   {
     // "Heading markup should be used if this content is intended as a heading." (bold paragraphs in content copied
@@ -40,12 +40,6 @@ const knownWarnings = [
     // studies)
     rules: ["WCAG2AA.Principle1.Guideline1_1.1_1_1.H67.2"],
     selectors: ["article img[alt='']"],
-  },
-  {
-    // "ARIA attributes must conform to valid values" (Radix sets aria-controls to the popover, which it renders only
-    // when open)
-    rules: ["aria-valid-attr-value"],
-    selectors: ["header button[aria-haspopup='dialog']"],
   },
   {
     // "The heading structure is not logically nested." (headings in content, like a callout before the first h2, or
@@ -100,8 +94,8 @@ function createDefaults(extraKnownWarnings = []) {
   };
 }
 
-// The static export, served by: pnpm exec tsx scripts/serve.ts
-const base = "http://127.0.0.1:8000";
+// The Jekyll site, served by: uv run scripts/serve.py
+const base = "http://127.0.0.1:4100";
 
 module.exports = {
   createDefaults,

@@ -1,0 +1,66 @@
+[
+  {
+    "US": "solicitation",
+    "GLOBAL": "call for tenders"
+  },
+  {
+    "US": "solicitations",
+    "GLOBAL": "calls for tenders"
+  },
+  {
+    "US": "solicitation documents",
+    "GLOBAL": "procurement documents"
+  },
+  {
+    "US": "bids",
+    "GLOBAL": "tenders"
+  },
+  {
+    "US": "solicitation responses",
+    "GLOBAL": "tenders"
+  },
+  {
+    "US": "Request for Information (RFI)",
+    "GLOBAL": "Preliminary Market Consultation (PMC)"
+  },
+  {
+    "US": "RFI",
+    "GLOBAL": "PMC"
+  },
+  {
+    "US": "RFIs",
+    "GLOBAL": "PMCs"
+  },
+  {
+    "US": "task orders",
+    "GLOBAL": "call-off contracts"
+  },
+  {
+    "US": "challenge-based procurement",
+    "GLOBAL": "innovation partnership"
+  },
+  {
+    "US": "challenge-based procurements",
+    "GLOBAL": "innovation partnerships"
+  },
+  {
+    "US": "RFP",
+    "GLOBAL": "call for tenders"
+  },
+  {
+    "US": "Request for Proposals (RFP)",
+    "GLOBAL": "call for tenders"
+  },
+  {
+    "US": "requests for proposals",
+    "GLOBAL": "calls for tenders"
+  },
+  {
+    "US": "request for information",
+    "GLOBAL": "preliminary market consultation"
+  },
+  {
+    "US": "requests for information",
+    "GLOBAL": "preliminary market consultations"
+  }
+]

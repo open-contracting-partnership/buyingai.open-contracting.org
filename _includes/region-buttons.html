@@ -1,0 +1,9 @@
+{%- comment %} The selected region's button is pressed. {% endcomment %}
+<button type="button" class="{{ include.class }} {{ include.inactive_class }} aria-pressed:bg-white/20 aria-pressed:text-white" aria-pressed="true" data-region="US">
+  {{ include.us_flag | replace: "CLASS", "w-5 h-3.5 shrink-0" }}
+  <span class="{{ include.label_class }}">United States</span>
+</button>
+<button type="button" class="{{ include.class }} {{ include.inactive_class }} aria-pressed:bg-white/20 aria-pressed:text-white" aria-pressed="false" data-region="GLOBAL">
+  {% include icons/globe.svg class="w-5 h-5 shrink-0" %}
+  <span class="{{ include.label_class }}">Global</span>
+</button>

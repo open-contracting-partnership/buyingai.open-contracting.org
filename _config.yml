@@ -1,0 +1,56 @@
+# The settings that sustainable.open-contracting.org also has come first, in its order.
+include: [_headers, _redirects]
+# The buyingai.open-contracting.org property, and its Google Ads conversion.
+google_analytics: G-ST56FGCHR2
+google_ads_conversion: AW-11089237594/4yOlCPGbz5EYENqs4acp
+# Fail the build on invalid front matter, and on Liquid syntax errors and unknown filters.
+strict_front_matter: true
+liquid:
+  error_mode: strict
+  strict_filters: true
+collections:
+  chapters:
+    output: true
+    permalink: /chapter/:name
+defaults:
+  - scope:
+      type: chapters
+    values:
+      layout: chapter
+# Output text as written: no curly quotes or typographic symbols.
+kramdown:
+  smart_quotes: apos,apos,quot,quot
+  typographic_symbols:
+    hellip: "..."
+    mdash: "---"
+    ndash: "--"
+    laquo: "<<"
+    raquo: ">>"
+    laquo_space: "<< "
+    raquo_space: " >>"
+title: "BuyingAI: Tips and tools for public procurement"
+description: >-
+  This guide by Open Contracting Partnership offers practical guidance and hands-on tips to get the best results from
+  your AI purchases.
+url: https://buyingai.open-contracting.org
+# The year of the copyright notices in the footer and the PDFs' page header.
+copyright_year: 2025
+full_guide_pdf_url: https://www.open-contracting.org/wp-content/uploads/2026/11/OCP2025-BuyingAIguidance-print.pdf
+# Files that scripts/build.sh writes to _site after Jekyll: the stylesheet and the PDFs.
+keep_files: [assets/css, pdfs]
+exclude:
+  # The Tailwind source, which scripts/build.sh builds into _site.
+  - assets/css/main.css
+  # The PDFs' page header's logo, which scripts/build_pdfs.py reads.
+  - assets/images/logo-grey.svg
+  - scripts
+  - test
+  - README.md
+  - LICENSE.md
+  - biome.jsonc
+  - knip.jsonc
+  - pa11y.*.cjs
+  - package.json
+  - pnpm-*.yaml
+  - pyproject.toml
+  - uv.lock

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" class="group/html">
+<head>
+{% include head.html %}
+{%- if layout.analytics and jekyll.environment == "production" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script src="/assets/js/analytics.js" data-id="{{ site.google_analytics }}" data-conversion="{{ site.google_ads_conversion }}"></script>
+{%- endif %}
+</head>
+<body class="antialiased min-h-screen text-black font-gteesti-text {{ layout.body_class }}">
+{{ content }}
+</body>
+</html>

@@ -1,0 +1,47 @@
+[project]
+name = "buyingai-open-contracting-org"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+pdfs = ["fonttools[woff]", "playwright"]
+
+[tool.ruff]
+line-length = 119
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN", "C901", "COM812", "CPY001", "D203", "D212", "D415", "EM", "ISC001", "PERF203", "PLR091", "Q000",
+    "D1",
+]
+
+[tool.ruff.lint.flake8-builtins]
+builtins-ignorelist = ["copyright"]
+
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
+
+# To override the shared lint workflow.
+[tool.ruff.lint.extend-per-file-ignores]
+"scripts/*" = ["INP001", "T201"]  # implicit-namespace-package, print
+
+[tool.pymarkdown]
+extensions.front-matter.enabled = true
+
+# No br-spaces.
+plugins.md009.strict = true
+# Single-line paragraphs.
+plugins.md013.enabled = false
+# The page title is in front matter.
+plugins.md041.enabled = false
+# Decorative icons have empty alt text.
+plugins.md045.enabled = false
+# Local style. In YAML, emphasis uses underscores, which need no quotes.
+plugins.md049.style = "asterisk"
+plugins.md050.style = "asterisk"
+
+# Content exported from Google Docs: callouts' headings are h3, also before a chapter's first h2, and bold labels
+# introduce lists.
+plugins.md001.enabled = false # heading-increment
+plugins.md036.enabled = false # no-emphasis-as-heading
