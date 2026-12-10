@@ -2,6 +2,7 @@ name: Deploy
 on:
   push:
     branches: [main]
+  pull_request:
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,31 +12,37 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: 4.0.5
+          bundler-cache: true
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install GT Eesti for the PDF page header
         run: |
-          python3 -m venv /tmp/fonts
-          /tmp/fonts/bin/pip install -q fonttools brotli
-          /tmp/fonts/bin/python scripts/install-fonts.py
+          uv run --group pdfs scripts/install_fonts.py
           fc-cache -f
       - name: Build
         env:
-          NEXT_PUBLIC_SITE_URL: https://buyingai.open-contracting.org
-          NEXT_TELEMETRY_DISABLED: 1
+          JEKYLL_ENV: production
         run: |
-          pnpm exec tsx scripts/build-content.ts
-          pnpm exec next build --turbopack
-          pnpm exec tsx scripts/build-pdfs.ts
-      - name: Deploy
+          scripts/build.sh
+          uv run --group pdfs scripts/build_pdfs.py
+      - run: uv run scripts/check_redirects.py
+      - run: uv run scripts/check_pages.py
+      - run: uv run scripts/check_links.py
+      - run: uv run scripts/check_markup.py
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        name: Deploy
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: out
+          publish_dir: _site
           cname: buyingai.open-contracting.org
           force_orphan: true
           user_name: "github-actions[bot]"

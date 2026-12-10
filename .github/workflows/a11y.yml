@@ -9,9 +9,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      SITEMAP: http://127.0.0.1:8000/sitemap.xml
+      SITEMAP: http://127.0.0.1:4100/sitemap.xml
       FROM: https://buyingai.open-contracting.org
-      TO: http://127.0.0.1:8000
+      TO: http://127.0.0.1:4100
     steps:
       - name: Disable AppArmor # https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
         shell: bash
@@ -24,18 +24,17 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: 4.0.5
+          bundler-cache: true
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec puppeteer browsers install chrome
-      - name: Build
-        env:
-          NEXT_TELEMETRY_DISABLED: 1
-        run: |
-          pnpm exec tsx scripts/build-content.ts
-          pnpm exec next build --turbopack
+      - run: scripts/build.sh
       - name: Serve
         shell: bash
         run: |
-          pnpm exec tsx scripts/serve.ts 8000 &
+          python scripts/serve.py _site 4100 &
           sleep 5
       - env:
           PA11Y_STRATEGY: ignore

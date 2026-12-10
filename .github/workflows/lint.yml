@@ -11,5 +11,3 @@ jobs:
     with:
       # Defer indentation to biome format.
       ocds-noindent: "yes"
-      # Allow comments in tsconfig.json.
-      ocds-no-json: true

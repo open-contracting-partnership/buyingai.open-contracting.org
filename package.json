@@ -1,37 +1,14 @@
 {
-  "name": "ocp-ai-buying",
+  "name": "buyingai.open-contracting.org",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.28.11",
-  "postcss": {
-    "plugins": {
-      "@tailwindcss/postcss": {}
-    }
-  },
-  "dependencies": {
-    "@next/third-parties": "^16.0.1",
-    "@radix-ui/react-popover": "^1.1.15",
-    "@tailwindcss/typography": "^0.5.20",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.548.0",
-    "next": "^16.4.6",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "react-markdown": "^10.1.0",
-    "rehype-raw": "^7.0.0",
-    "remark-gfm": "^4.0.1"
-  },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^24.19.4",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
     "knip": "^6.45.1",
     "pa11y-ci": "^5.0.0",
-    "playwright-core": "^1.64.1",
     "puppeteer": "^25.17.0",
-    "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tailwindcss": "^4.3.5"
   }
 }

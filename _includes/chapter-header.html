@@ -1,0 +1,20 @@
+<h1>{{ page.heading | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+{%- if page.subtitle %}
+<h2>{{ page.subtitle | escape }}</h2>
+{%- endif %}
+{%- if page.who %}
+<div class="not-prose my-6 px-8 py-5 bg-[#F5F7E6] rounded-2xl">
+  <table class="w-full table-fixed border-collapse">
+    <tbody>
+      <tr>
+        <td class="w-[80px] font-bold text-[#323232] text-lg leading-[1.75] pr-6 pb-3 align-top">Who</td>
+        <td class="text-gray-800 text-base leading-[1.75] pb-3 break-words">{{ page.who | escape }}</td>
+      </tr>
+      <tr>
+        <td class="w-[80px] font-bold text-[#323232] text-lg leading-[1.75] pr-6 align-top">What</td>
+        <td class="text-gray-800 text-base leading-[1.75] break-words">{{ page.what | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{%- endif %}

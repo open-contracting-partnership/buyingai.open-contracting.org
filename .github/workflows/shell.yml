@@ -1,0 +1,10 @@
+name: Lint Shell
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  shell:
+    uses: open-contracting/.github/.github/workflows/shell.yml@main
+    permissions:
+      contents: read

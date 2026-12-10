@@ -1,0 +1,46 @@
+{%- comment %}
+The sections overlap, except an expanded section on mobile. Each section has its expanded and collapsed content, and
+data-expanded shows one. The first section is expanded initially, at its widths on desktop.
+{% endcomment %}
+{%- assign count = site.data.sections | size %}
+<div class="flex-1 relative h-[500px] flex items-center overflow-x-auto overflow-y-hidden scrollbar-hide p-4" data-carousel>
+  {%- for section in site.data.sections %}
+  {%- assign others = count | minus: 1 %}
+  {%- if forloop.first %}
+  {%- capture width %}clamp(280px, calc(100% - {{ others | times: 80 }}px), 400px){% endcapture %}
+  {%- capture style %}margin-left: 0; z-index: 10{% endcapture %}
+  {%- else %}
+  {%- capture width %}min(120px, calc((100% - {{ others | times: -40 | plus: 280 }}px) / {{ others }})){% endcapture %}
+  {%- capture style %}margin-left: -40px; z-index: {{ 5 | minus: forloop.index0 }}{% endcapture %}
+  {%- endif %}
+  <div class="group/section @container h-full transition-all duration-300 overflow-visible relative" style="width: {{ width }}; min-width: {{ width }}; {{ style }}" data-section="{{ section.number }}" data-expanded="{{ forloop.first }}">
+    <div class="h-full w-full overflow-hidden relative rounded-tl-[8px] rounded-tr-[36px] rounded-bl-[36px] rounded-br-[8px] shadow-[0_4px_10px_0_rgba(0,0,0,0.50)] group-data-[expanded=true]/section:shadow-[0_4px_15px_0_#000]" style="background-color: {{ section.color }}">
+      <div class="hidden group-data-[expanded=true]/section:flex px-6 py-5 md:p-8 h-full flex-col justify-between">
+        <div>
+          <div class="text-4xl md:text-5xl font-bold text-black font-gteesti-display">{{ section.label }}</div>
+          <h2 class="my-2 text-lg md:text-2xl font-medium text-black font-gteesti-display">{{ section.title }}</h2>
+          <ul class="border-t border-black/10 mt-3 md:mt-0">
+            {%- for chapter in section.chapters %}
+            <li>
+              <a href="{{ chapter.url }}#content" class="flex items-center gap-2.5 border-b border-black/10 py-1.5 duration-300 hover:bg-black/5 text-sm md:text-base text-black/80 hover:text-black transition-colors group">
+                <span class="font-mono text-sm md:text-base">{{ forloop.index }}.</span>
+                <span class="flex-1">{{ chapter.title }}</span>
+                {% include icons/arrow-up-right.svg class="max-md:hidden size-4 opacity-0 group-hover:opacity-100 transition-opacity" %}
+              </a>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <a href="{{ section.chapters[0].url }}" class="max-md:hidden flex items-center justify-end gap-2 text-black mt-4 hover:gap-3 transition-all">
+          <span class="text-base font-medium">Read</span>
+          {% include icons/circle-arrow-down.svg size=20 %}
+        </a>
+      </div>
+      {%- comment %} On desktop, a narrowed section leaves room for an expanded section's overlap on its right, to keep its number visible. {% endcomment %}
+      <button type="button" aria-expanded="false" aria-label="Section {{ section.number }}: {{ section.title }}" class="group-data-[expanded=true]/section:hidden h-full w-full flex items-start justify-center cursor-pointer pt-5 pl-5 md:pt-8 md:pl-10 md:pr-5 md:@[120px]:pl-8 md:@[120px]:pr-0" data-section-open>
+        <span class="text-3xl font-bold text-black/50 transition-colors">{{ section.label }}</span>
+      </button>
+    </div>
+  </div>
+  {%- endfor %}
+</div>

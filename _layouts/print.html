@@ -1,0 +1,14 @@
+---
+layout: base
+body_class: "!bg-white overflow-x-hidden"
+---
+<div class="min-h-screen bg-white print-view-container">
+  <main class="print-content-wrapper px-8 py-8 max-w-4xl mx-auto">
+    <article>
+      <div class="{% include prose-classes.html %} print-prose" style="--section-color: {{ page.section.color }}">
+{% include chapter-header.html %}
+{{ content }}
+      </div>
+    </article>
+  </main>
+</div>
