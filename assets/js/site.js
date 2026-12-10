@@ -232,10 +232,16 @@ async function search(value) {
 function openSearch() {
   header.dataset.search = "open";
   search("");
-  // Focus the visible input, once its box has started to open.
-  setTimeout(() => {
-    [...header.querySelectorAll("[data-search-input]")].find((input) => input.checkVisibility())?.focus();
-  }, 150);
+  // Focus the visible input during the click, since iOS opens the keyboard only then. The desktop input is visible
+  // once its box has started to open.
+  const focus = () => {
+    const input = [...header.querySelectorAll("[data-search-input]")].find((element) => element.checkVisibility());
+    input?.focus();
+    return input && document.activeElement === input;
+  };
+  if (!focus()) {
+    setTimeout(focus, 150);
+  }
 }
 
 function closeSearch() {
