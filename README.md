@@ -40,6 +40,8 @@ uv run --group pdfs scripts/build_pdfs.py
 
 Google Analytics is included only when `JEKYLL_ENV=production`.
 
+The search box searches the chapters' text, with an index that [Pagefind](https://pagefind.app) builds from the built pages: `scripts/build.sh` builds it last. Pagefind indexes each chapter page's content (`data-pagefind-body`), not the print pages. In the Global region, the search replaces the Global terms in the query with the US terms, since the index has the US text, and shows the results with the Global terms.
+
 The PDFs' page header uses GT Eesti Text if it's installed. Otherwise, it falls back to Helvetica or Arial. The deploy workflow installs it with `scripts/install_fonts.py`.
 
 The deploy workflow builds the site on each pull request and push. On a push to `main`, it pushes `_site/` to the `gh-pages` branch, which Cloudflare Pages serves.

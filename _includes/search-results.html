@@ -1,14 +1,14 @@
-{%- comment %} Every chapter, hidden until the search matches its title. {% endcomment %}
+{%- comment %} The results of a search, which assets/js/site.js fills with Pagefind's results, from the template. {% endcomment %}
 <div class="{{ include.class }}" data-search-results hidden>
-  <ul class="{{ include.list_class }}" data-search-list>
-    {%- for section in site.data.sections %}{% for chapter in section.chapters %}
-    <li class="border-b border-gray-100 last:border-b-0" data-search-title="{{ chapter.heading | plain_text | downcase }}" hidden>
-      <a href="{{ chapter.url }}#content" class="block px-4 py-3 hover:bg-gray-50 transition-colors">
-        <span class="block text-sm font-medium text-gray-900">{{ chapter.heading | highlight_emphasis }}</span>
-        <span class="block text-xs text-gray-500 mt-1">{{ section.label }} {{ section.title }}</span>
+  <ul class="{{ include.list_class }}" data-search-list></ul>
+  <p class="{{ include.empty_class }} text-sm text-gray-500" data-search-empty hidden>No results found</p>
+  <template data-search-template>
+    <li class="border-b border-gray-100 last:border-b-0">
+      <a class="block px-4 py-3 hover:bg-gray-50 transition-colors">
+        <span class="block text-sm font-medium text-gray-900" data-search-title></span>
+        <span class="block text-xs text-gray-500 mt-1" data-search-section></span>
+        <span class="block text-xs text-gray-600 mt-1 [&_mark]:bg-transparent [&_mark]:font-semibold [&_mark]:text-inherit" data-search-excerpt></span>
       </a>
     </li>
-    {%- endfor %}{% endfor %}
-  </ul>
-  <p class="{{ include.empty_class }} text-sm text-gray-500" data-search-empty hidden>No chapters found</p>
+  </template>
 </div>

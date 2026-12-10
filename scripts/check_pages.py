@@ -8,8 +8,10 @@ Build the site with scripts/build.sh first. It reports:
 - references in the built pages and stylesheets to static files that don't exist
 - static files that no page, stylesheet, script or template refers to
 - URLs in the sitemap that aren't built pages
+- a search index that doesn't have every page that it should (those with data-pagefind-body)
 """
 
+import json
 import re
 import sys
 import urllib.parse
@@ -58,8 +60,11 @@ def main():
         for name in re.findall(r'from "\./([\w.-]+)"', path.read_text())
     )
     missing = set()
+    searchable = 0
     for page in SITE.rglob("*.html"):
-        for ref in ASSET.findall(page.read_text()):
+        html = page.read_text()
+        searchable += "data-pagefind-body" in html
+        for ref in ASSET.findall(html):
             used.add(urllib.parse.unquote(ref))
             if not (SITE / urllib.parse.unquote(ref).lstrip("/")).is_file():
                 missing.add((ref, str(page.relative_to(SITE))))
@@ -77,6 +82,14 @@ def main():
         for loc in re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text())
         if not built(urllib.parse.urlparse(loc).path)
     )
+
+    entry = SITE / "pagefind" / "pagefind-entry.json"
+    if not entry.is_file():
+        problems.append("_site: no search index (build with scripts/build.sh)")
+    else:
+        count = sum(language["page_count"] for language in json.loads(entry.read_text())["languages"].values())
+        if count != searchable or not count:
+            problems.append(f"_site: the search index has {count} pages, not {searchable}")
 
     for problem in problems:
         print(problem)

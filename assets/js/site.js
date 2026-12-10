@@ -37,6 +37,7 @@ const PARAM = "region";
 const TERM_CLASS = "region-term";
 
 const GLOBAL_TERMS = TERMS.map((mapping) => ({ term: mapping.US, value: mapping }));
+const US_TERMS = TERMS.map((mapping) => ({ term: mapping.GLOBAL, value: mapping }));
 
 const REGION_LABELS = { US: "United States", GLOBAL: "Global" };
 
@@ -65,6 +66,34 @@ function matchCase(replacement, replaced, term, before) {
   return capitalized ? replacement.charAt(0).toUpperCase() + replacement.slice(1) : replacement;
 }
 
+// Replace the US terms within the container with the GLOBAL terms.
+function replaceTerms(container) {
+  forEachTextNode(container, ["no-region-replace", TERM_CLASS], (node) => {
+    const text = node.textContent;
+    const matches = findTerms(text, GLOBAL_TERMS);
+    if (matches.length === 0) {
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    let before = "";
+    let lastIndex = 0;
+    for (const { index, length, value } of matches) {
+      const replaced = text.substring(index, index + length);
+      before += text.substring(lastIndex, index);
+      const element = document.createElement("span");
+      element.className = TERM_CLASS;
+      element.dataset.us = replaced;
+      element.dataset.global = matchCase(value.GLOBAL, replaced, value.US, before);
+      element.textContent = element.dataset.global;
+      fragment.append(text.substring(lastIndex, index), element);
+      before += element.dataset.global;
+      lastIndex = index + length;
+    }
+    fragment.append(text.substring(lastIndex));
+    node.replaceWith(fragment);
+  });
+}
+
 // Replace the US terms in the page with the GLOBAL terms, or restore them.
 function showRegion(region) {
   root.dataset.region = region;
@@ -79,31 +108,9 @@ function showRegion(region) {
     element.textContent = region === "GLOBAL" ? element.dataset.global : element.dataset.us;
   }
   if (region === "GLOBAL") {
-    forEachTextNode(document.body, ["no-region-replace", TERM_CLASS], (node) => {
-      const text = node.textContent;
-      const matches = findTerms(text, GLOBAL_TERMS);
-      if (matches.length === 0) {
-        return;
-      }
-      const fragment = document.createDocumentFragment();
-      let before = "";
-      let lastIndex = 0;
-      for (const { index, length, value } of matches) {
-        const replaced = text.substring(index, index + length);
-        before += text.substring(lastIndex, index);
-        const element = document.createElement("span");
-        element.className = TERM_CLASS;
-        element.dataset.us = replaced;
-        element.dataset.global = matchCase(value.GLOBAL, replaced, value.US, before);
-        element.textContent = element.dataset.global;
-        fragment.append(text.substring(lastIndex, index), element);
-        before += element.dataset.global;
-        lastIndex = index + length;
-      }
-      fragment.append(text.substring(lastIndex));
-      node.replaceWith(fragment);
-    });
+    replaceTerms(document.body);
   }
+
   // Share the page in the reader's region.
   for (const link of document.querySelectorAll("a[data-share]")) {
     const share = new URL(link.href);
@@ -160,32 +167,65 @@ function closeMenu() {
   header.dataset.menu = "closed";
 }
 
-// Show the chapters whose titles contain every word of the query, sorted by the position of the whole query.
-function search(value) {
-  const query = value.toLowerCase().trim();
-  const words = query.split(/\s+/);
+// Pagefind's index is built after Jekyll, and loaded on the first search.
+let pagefind;
+// The latest search's number, to ignore earlier searches' results.
+let searchNumber = 0;
+
+// The query with its GLOBAL terms replaced with the US terms, since the index has the pages' US text.
+function usQuery(query) {
+  if (root.dataset.region !== "GLOBAL") {
+    return query;
+  }
+  let replaced = "";
+  let lastIndex = 0;
+  for (const { index, length, value } of findTerms(query, US_TERMS)) {
+    replaced += query.substring(lastIndex, index) + value.US;
+    lastIndex = index + length;
+  }
+  return replaced + query.substring(lastIndex);
+}
+
+// Show the pages that match the query, with an excerpt, in each search box.
+async function search(value) {
+  const number = ++searchNumber;
+  const query = value.trim();
+  let results = [];
+  if (query) {
+    pagefind ||= import("/pagefind/pagefind.js");
+    const response = await (await pagefind).search(usQuery(query));
+    results = await Promise.all((response?.results || []).slice(0, 10).map((result) => result.data()));
+  }
+  if (number !== searchNumber) {
+    return;
+  }
   for (const box of searchBoxes) {
     box.querySelector("[data-search-input]").value = value;
-    const results = box.querySelector("[data-search-results]");
-    results.hidden = !query;
-    if (!query) {
-      continue;
-    }
+    box.querySelector("[data-search-results]").hidden = !query;
     const list = box.querySelector("[data-search-list]");
-    const items = [...list.children];
-    const matches = items
-      .filter((item) => words.every((word) => item.dataset.searchTitle.includes(word)))
-      .sort((a, b) => {
-        const [x, y] = [a.dataset.searchTitle, b.dataset.searchTitle];
-        return x.indexOf(query) - y.indexOf(query) || x.localeCompare(y);
-      });
-    for (const item of items) {
-      item.hidden = !matches.includes(item);
+    const template = box.querySelector("[data-search-template]").content;
+    list.replaceChildren(
+      ...results.map((result) => {
+        const item = template.cloneNode(true);
+        const link = item.querySelector("a");
+        // Pagefind's URLs are the built files'.
+        link.href = `${result.url.replace(/\.html$/, "")}#content`;
+        link.addEventListener("click", () => {
+          closeSearch();
+          closeMenu();
+        });
+        item.querySelector("[data-search-title]").textContent = result.meta.title;
+        item.querySelector("[data-search-section]").textContent = result.meta.section;
+        // Pagefind escapes the text, and marks the matches.
+        item.querySelector("[data-search-excerpt]").innerHTML = result.excerpt;
+        return item;
+      }),
+    );
+    if (root.dataset.region === "GLOBAL") {
+      replaceTerms(list);
     }
-    // Put the matches last, in order, so that the last has no bottom border.
-    list.append(...matches);
-    list.hidden = matches.length === 0;
-    box.querySelector("[data-search-empty]").hidden = matches.length > 0;
+    list.hidden = results.length === 0;
+    box.querySelector("[data-search-empty]").hidden = !query || results.length > 0;
   }
 }
 
@@ -211,12 +251,6 @@ for (const button of header.querySelectorAll("[data-search-open]")) {
 }
 for (const element of header.querySelectorAll("[data-search-close]")) {
   element.addEventListener("click", closeSearch);
-}
-for (const link of header.querySelectorAll("[data-search-list] a")) {
-  link.addEventListener("click", () => {
-    closeSearch();
-    closeMenu();
-  });
 }
 addEventListener("keydown", (event) => {
   if (event.key === "Escape" && header.dataset.search === "open") {

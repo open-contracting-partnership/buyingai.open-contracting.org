@@ -58,7 +58,9 @@ layout: default
         <div id="content" class="px-4 sm:px-6 lg:px-12 pt-6 sm:pt-8 pb-8 sm:pb-12 transition-all duration-300 w-full lg:max-w-4xl lg:mx-auto scroll-mt-(--scroll-offset)">
           <div class="max-w-3xl mx-auto">
             <article class="bg-white rounded-lg shadow-sm p-4 sm:p-8 pt-12 lg:p-12 mb-8">
-              <div class="{% include prose-classes.html %}" style="--section-color: {{ page.section.color }}">
+              <div class="{% include prose-classes.html %}" style="--section-color: {{ page.section.color }}" data-pagefind-body>
+{%- comment %} The metadata of the page in the search index: an empty image, instead of the first, which can be a data: URL whose text matches searches. {% endcomment %}
+<span hidden data-pagefind-meta="section[data-section], image[data-image]" data-section="{{ page.section.label }} {{ page.section.title }}" data-image=""></span>
 {% include chapter-header.html %}
 {{ content }}
               </div>
