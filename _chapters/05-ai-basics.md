@@ -123,7 +123,7 @@ Multi-modal GenAI can process and analyze vast amounts of information from multi
 
 * The State of California in the US offers a [table](https://www.genai.ca.gov/choose-your-journey/procure-tool/identify-business-need/identifying-use-cases/) with use cases
 * McKinsey offers a [global overview of use cases](https://www.mckinsey.com/industries/public-sector/our-insights/unlocking-the-potential-of-generative-ai-three-key-questions-for-government-agencies) organized by archetype
-* Danks Industri published a white paper on [responsible use of AI assistants in the public and private sectors.](https://www.danskindustri.dk/globalassets/brancher/di-digital/2024/dokumenter/di-digitaliseringspolitik-2024-ai-hvidbog-lang-version_uk.pdf?v=251009)
+* Danks Industri published a white paper on [responsible use of AI assistants in the public and private sectors](https://www.danskindustri.dk/globalassets/brancher/di-digital/2024/dokumenter/di-digitaliseringspolitik-2024-ai-hvidbog-lang-version_uk.pdf?v=251009).
 * Stanford University Human-Centered Artificial Intelligence has issued a [brief on validating claims about AI for policymakers](https://hai.stanford.edu/policy/validating-claims-about-ai-a-policymakers-guide).
 {% endcallout %}
 
