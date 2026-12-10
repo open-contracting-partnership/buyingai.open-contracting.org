@@ -50,6 +50,20 @@ The deploy workflow builds the site on each pull request and push. On a push to 
 node --test
 ```
 
+On each pull request and push, the deploy workflow builds the site and the PDFs, then runs these checks. Each fails if it finds a problem. To run them locally, after building the site and the PDFs:
+
+```bash
+uv run scripts/check_redirects.py
+uv run scripts/check_pages.py
+uv run scripts/check_links.py
+uv run scripts/check_markup.py
+```
+
+- `check_redirects.py` checks that each rule in `_redirects` is `SOURCE TARGET 301`, that its source is unique and isn't a page, and that its target is a page, not another redirect. So, to rename or delete a chapter, redirect its paths, and change the redirects that led to it.
+- `check_pages.py` checks that the static files that pages and stylesheets refer to exist, that each static file is used, and that the sitemap's URLs are pages.
+- `check_links.py` lists links to pages that don't exist, and to IDs that their pages don't have.
+- `check_markup.py` lists Markdown, Liquid or HTML that didn't render, links whose text starts or ends with a space or punctuation, and bold or italics that are empty, or that only a space separates from the next bold or italics.
+
 ## Accessibility
 
 Install Chrome for Pa11y, build the site (without PDFs) and serve it:

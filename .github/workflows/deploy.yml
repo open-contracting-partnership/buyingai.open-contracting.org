@@ -33,6 +33,10 @@ jobs:
         run: |
           scripts/build.sh
           uv run --group pdfs scripts/build_pdfs.py
+      - run: uv run scripts/check_redirects.py
+      - run: uv run scripts/check_pages.py
+      - run: uv run scripts/check_links.py
+      - run: uv run scripts/check_markup.py
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         name: Deploy
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
