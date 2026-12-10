@@ -28,7 +28,7 @@ Articulate why neither off-the-shelf products nor platform customization are eno
 
 ## Who and how to engage
 
-![who and how to engage](/images/11-tablestakeholders.png)
+![who and how to engage](/assets/images/11-tablestakeholders.png)
 
 Whom you gather input from as you develop and refine your strategy is as important as the content itself. Key stakeholders include:
 

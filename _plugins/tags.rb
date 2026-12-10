@@ -19,7 +19,7 @@ module Tags
     context.registers[:page]["print"]
   end
 
-  # {% callout ICON [grey] %}MARKDOWN{% endcallout %}, where ICON is an image in icons/, and the background is green
+  # {% callout ICON [grey] %}MARKDOWN{% endcallout %}, where ICON is an image in assets/icons/, and the background is green
   # unless "grey". A heading at the start is its title.
   class Callout < Liquid::Block
     PROSE = "callout prose prose-sm max-w-none prose-headings:mb-4 prose-ul:my-2 " \
@@ -35,7 +35,7 @@ module Tags
     def render(context)
       # The negative margins extend the background to the edges of the content's padding.
       %(<div class="my-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-12 lg:px-12 py-6 relative" style="background-color: #{@color}">) +
-        %(<img src="/icons/#{@icon}.png" alt="" class="absolute top-6 left-4 sm:left-6 lg:left-12 w-12 h-12 !shadow-none">) +
+        %(<img src="/assets/icons/#{@icon}.png" alt="" class="absolute top-6 left-4 sm:left-6 lg:left-12 w-12 h-12 !shadow-none">) +
         %(<div class="#{PROSE}">\n#{Tags.markdown(context, super)}\n</div></div>)
     end
   end
