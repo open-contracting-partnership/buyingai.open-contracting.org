@@ -15,7 +15,10 @@ from serve import server
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
 
-SITE_TITLE = re.search(r'^title: "(.+)"$', (ROOT / "_config.yml").read_text(), re.MULTILINE).group(1)
+CONFIG = (ROOT / "_config.yml").read_text()
+SITE_TITLE = re.search(r'^title: "(.+)"$', CONFIG, re.MULTILINE).group(1)
+SITE_DOMAIN = re.search(r"^url: https://(.+)$", CONFIG, re.MULTILINE).group(1)
+COPYRIGHT_YEAR = re.search(r"^copyright_year: (\d+)$", CONFIG, re.MULTILINE).group(1)
 
 # Chrome renders the header in isolation: it can't load external resources, and it can only use installed fonts.
 # The deploy workflow installs GT Eesti Text with scripts/install_fonts.py.
@@ -24,7 +27,7 @@ HEADER_TEMPLATE = f"""
 <div style="width: 100%; margin: 0 15mm; display: flex; justify-content: space-between; align-items: center; font-family: 'GT Eesti Text', Helvetica, Arial, sans-serif; font-size: 8pt; color: #000;">
   <div>
     <div style="font-weight: bold;">{SITE_TITLE}</div>
-    <div>Open Contracting Partnership 2025. More at: buyingai.open-contracting.org</div>
+    <div>Open Contracting Partnership {COPYRIGHT_YEAR}. More at: {SITE_DOMAIN}</div>
   </div>
   <img src="data:image/svg+xml;base64,{LOGO}" style="height: 10mm;">
 </div>"""  # noqa: E501

@@ -1,28 +1,8 @@
-title: "BuyingAI: Tips and tools for public procurement"
-description: >-
-  This guide by Open Contracting Partnership offers practical guidance and hands-on tips to get the best results from
-  your AI purchases.
-url: https://buyingai.open-contracting.org
-full_guide_pdf_url: https://www.open-contracting.org/wp-content/uploads/2026/11/OCP2025-BuyingAIguidance-print.pdf
+# The settings that sustainable.open-contracting.org also has come first, in its order.
+include: [_headers, _redirects]
+# The buyingai.open-contracting.org property, and its Google Ads conversion.
 google_analytics: G-ST56FGCHR2
 google_ads_conversion: AW-11089237594/4yOlCPGbz5EYENqs4acp
-include: [_headers, _redirects]
-exclude:
-  # The Tailwind source, which scripts/build.sh builds into _site.
-  - assets/css/main.css
-  - biome.jsonc
-  - knip.jsonc
-  - pa11y.*.cjs
-  - pnpm-*.yaml
-  - scripts
-  - test
-  - package.json
-  - pyproject.toml
-  - uv.lock
-  - README.md
-  - LICENSE.md
-# Files that scripts/build.sh writes to _site after Jekyll: the stylesheet and the PDFs.
-keep_files: [assets/css, pdfs]
 # Fail the build on invalid front matter, and on Liquid syntax errors and unknown filters.
 strict_front_matter: true
 liquid:
@@ -48,3 +28,15 @@ kramdown:
     raquo: ">>"
     laquo_space: "<< "
     raquo_space: " >>"
+title: "BuyingAI: Tips and tools for public procurement"
+description: >-
+  This guide by Open Contracting Partnership offers practical guidance and hands-on tips to get the best results from
+  your AI purchases.
+url: https://buyingai.open-contracting.org
+# The year of the copyright notices in the footer and the PDFs' page header.
+copyright_year: 2025
+full_guide_pdf_url: https://www.open-contracting.org/wp-content/uploads/2026/11/OCP2025-BuyingAIguidance-print.pdf
+# Files that scripts/build.sh writes to _site after Jekyll: the stylesheet and the PDFs.
+keep_files: [assets/css, pdfs]
+# assets/css/main.css is the Tailwind source, which scripts/build.sh builds into _site.
+exclude: [assets/css/main.css, scripts, test, README.md, LICENSE.md, biome.jsonc, knip.jsonc, "pa11y.*.cjs", package.json, "pnpm-*.yaml", pyproject.toml, uv.lock]

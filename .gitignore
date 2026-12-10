@@ -1,9 +1,9 @@
 # Dependencies
-/.venv/
-/node_modules/
-/.bundle/
-/vendor/
+.bundle/
+.venv/
+node_modules/
+vendor/
 
-# Jekyll
-/.jekyll-cache/
-/_site/
+# Builds
+.jekyll-cache/
+_site/

@@ -35,12 +35,13 @@ plugins.md009.strict = true
 plugins.md013.enabled = false
 # The page title is in front matter.
 plugins.md041.enabled = false
-# Callouts' headings are h3, also before a chapter's first h2.
-plugins.md001.enabled = false
-# Bold labels introduce lists.
-plugins.md036.enabled = false
 # Decorative icons have empty alt text.
 plugins.md045.enabled = false
-# Local style. YAML values use underscores instead, which need no quotes.
+# Local style. In YAML, emphasis uses underscores, which need no quotes.
 plugins.md049.style = "asterisk"
 plugins.md050.style = "asterisk"
+
+# Content exported from Google Docs: callouts' headings are h3, also before a chapter's first h2, and bold labels
+# introduce lists.
+plugins.md001.enabled = false # heading-increment
+plugins.md036.enabled = false # no-emphasis-as-heading
