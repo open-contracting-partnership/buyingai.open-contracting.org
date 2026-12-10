@@ -227,25 +227,6 @@ for (const element of header.querySelectorAll("[data-menu-close]")) {
   element.addEventListener("click", closeMenu);
 }
 
-const SHARE_URLS = {
-  twitter: (url) => {
-    const share = new URL("https://twitter.com/intent/tweet");
-    share.searchParams.set("url", url);
-    if (document.title) {
-      share.searchParams.set("text", document.title);
-    }
-    return share;
-  },
-  linkedin: (url) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-  facebook: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-};
-
-for (const button of document.querySelectorAll("[data-share]")) {
-  button.addEventListener("click", () => {
-    open(SHARE_URLS[button.dataset.share](location.href), "_blank", "noopener,noreferrer");
-  });
-}
-
 /*
  * Chapter
  */
