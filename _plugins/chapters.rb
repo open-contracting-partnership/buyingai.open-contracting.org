@@ -80,9 +80,9 @@ module Chapters
       Chapters.plain_text(input.to_s)
     end
 
-    # Text with its "**bold**" Markdown as <strong> elements.
+    # Text with its "**bold**" Markdown as <strong> elements, and a line break allowed after each slash.
     def bold(input)
-      CGI.escapeHTML(input.to_s).gsub(/\*\*([^*]+?)\*\*/) { %(<strong class="font-bold">#{$1}</strong>) }
+      CGI.escapeHTML(input.to_s).gsub("/", "/<wbr>").gsub(/\*\*([^*]+?)\*\*/) { %(<strong class="font-bold">#{$1}</strong>) }
     end
   end
 end
