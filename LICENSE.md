@@ -2,7 +2,10 @@
 
 The guidance (the chapters in `_chapters/`, the text in `_data/` and `index.md`, and the images that they use, in `assets/`) is licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 
-The fonts in `assets/fonts/` aren't covered by these licenses: GT Eesti is licensed from [Grilli Type](https://www.grillitype.com), and IBM Plex Sans is licensed under the [SIL Open Font License](https://openfontlicense.org).
+The following aren't covered by these licenses:
+
+- The fonts in `assets/fonts/`: GT Eesti is licensed from [Grilli Type](https://www.grillitype.com), and IBM Plex Sans is licensed under the [SIL Open Font License](https://openfontlicense.org).
+- The logos: the Open Contracting Partnership's in `assets/images/`, and the social media services' in `assets/icons/`, which are their owners' trademarks.
 
 The code is licensed under the MIT License:
 
