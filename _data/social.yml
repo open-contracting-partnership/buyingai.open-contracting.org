@@ -1,4 +1,4 @@
-# The footer's social media links, in its order. Each icon is assets/images/ICON-icon.svg.
+# The footer's social media links, in its order. Each icon is assets/icons/ICON.svg.
 - name: Twitter
   icon: twitter
   url: https://twitter.com/opencontracting
