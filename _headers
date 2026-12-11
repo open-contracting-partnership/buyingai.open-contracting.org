@@ -1,0 +1,2 @@
+/pdfs/:slug.pdf
+  Link: <https://buyingai.open-contracting.org/chapter/:slug>; rel="canonical"
